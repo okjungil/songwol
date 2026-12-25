@@ -89,6 +89,9 @@
       <button id="pinMgrBtn" onclick="openPinMgr()" class="hidden flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-700 transition-colors">
         🔑 PIN
       </button>
+      <button id="rosterBtn" onclick="openRosterMgr()" class="hidden flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors">
+        📋 명단
+      </button>
     </div>
   </div>
 </header>
@@ -134,7 +137,7 @@
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span>결석 카드 하단 <strong>사유 입력</strong> 버튼으로 결석 사유 기록 · 상단 <strong>결석사유</strong> 버튼으로 전체 확인</span></div>
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span>보호자 동반 시 사진 아래 <strong>👪 숫자</strong> 탭 → 인원 조정 <span class="text-amber-600 font-medium">(영아부 막내 기준 집계)</span></span></div>
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span>학생 카드 우측 <strong>📝</strong> 버튼 → 기도제목·알레르기 등 메모 저장 <span class="text-amber-600 font-medium">(로그인 필요)</span></span></div>
-              <div class="flex items-start gap-1.5 text-blue-600"><span class="shrink-0">💡</span><span>로그인 후 반 이름 옆 <strong>＋</strong> 버튼으로 신입생 영구 추가 가능 · <strong>전체 체크/해제</strong>는 관리자 전용</span></div>
+              <div class="flex items-start gap-1.5 text-blue-600"><span class="shrink-0">💡</span><span>원아 추가는 관리자만 — 반 화면의 <strong>＋ 추가</strong> 또는 <strong>📋 명단</strong>, 수정은 <strong>📋 명단</strong>에서 · <strong>전체 체크/해제</strong>도 관리자 전용</span></div>
               <div class="flex items-start gap-1.5 mt-1 pt-1 border-t border-zinc-100 text-red-600 font-medium"><span class="shrink-0">⭐</span><span><strong>교사 출석 필수!</strong> 반 이름 바로 아래 교사 이름 버튼을 눌러 교사 출석을 반드시 체크하세요.</span></div>
             </div>
         </div>
@@ -184,13 +187,21 @@
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span>반 이름 탭 → 반별 상세 출석 현황 팝업 · 날짜 탭 → 해당 주일 출석 요약 팝업</span></div>
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span><strong>영아부 출석현황</strong> 그리드: 결석 셀 탭 → 결석 사유 확인 · <strong>사유ON</strong>으로 사유 표시 전환 (로그인 필요)</span></div>
               <div class="flex items-start gap-1.5"><span class="text-zinc-400 shrink-0">•</span><span>날짜는 <strong>일요일만</strong> 선택 가능 — 다른 날 선택 시 해당 주 일요일로 자동 보정</span></div>
-              <div class="flex items-start gap-1.5 text-emerald-600"><span class="shrink-0">📥</span><span><strong>엑셀 다운</strong> — 4개 시트: <code class="bg-emerald-50 px-1 rounded text-[10px]">출석현황</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">일자별현황</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">결석사유</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">연간대시보드</code></span></div>
+              <div class="flex items-start gap-1.5 text-emerald-600"><span class="shrink-0">📥</span><span><strong>엑셀 다운</strong> — <strong>연도마다 시트가 따로</strong> 나뉘어요(예: 2026년 시트들). 연도별 시트: <code class="bg-emerald-50 px-1 rounded text-[10px]">출석현황</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">일자별현황</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">결석사유</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">대시보드</code> · <code class="bg-emerald-50 px-1 rounded text-[10px]">새신자</code></span></div>
               <div class="flex items-start gap-1.5 text-blue-600"><span class="shrink-0">💡</span><span>상단 <strong>출석요약</strong> 버튼 → 카카오톡 공유용 텍스트 복사 · <strong>결석사유</strong> 버튼 → 전체 날짜 결석사유 모아보기</span></div>
             </div>
         </div>
       </div>
     </div>
   
+    <div class="bg-white rounded-2xl ring-1 ring-black/6 px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-sm font-semibold text-zinc-900">📅 연도 선택</div>
+        <div id="statsYearHint" class="text-xs text-zinc-400 mt-0.5">선택한 연도의 기록만 보여요.</div>
+      </div>
+      <select id="statsYearSelect" onchange="setStatsYear(this.value)"
+        class="shrink-0 text-sm font-semibold bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+    </div>
     <div class="bg-white rounded-2xl ring-1 ring-black/6 p-4 space-y-4">
       <h2 class="text-sm font-semibold text-zinc-900">영아부 전체 현황</h2>
       <div class="grid grid-cols-3 gap-2 text-center">
@@ -208,6 +219,7 @@
         </div>
       </div>
       <div class="text-xs text-zinc-500 space-y-0.5">
+        <div id="statStudentLine"></div>
         <div id="statTeacher"></div>
         <div id="statGuardian" class="text-amber-700"></div>
       </div>
@@ -234,6 +246,12 @@
         </div>
       </div>
       <div id="studentGridContainer" class="overflow-x-auto"></div>
+    </div>
+
+    <div class="bg-white rounded-2xl ring-1 ring-amber-200/70 p-4">
+      <h3 class="text-sm font-semibold text-zinc-900 mb-1">🌱 새신자 기록</h3>
+      <p class="text-xs text-zinc-400 mb-3">방문한 주일별로 모아 보여줘요.</p>
+      <div id="newcomerHistoryContainer" class="space-y-2"></div>
     </div>
 
     <div class="bg-white rounded-2xl ring-1 ring-black/6 p-4">
@@ -337,10 +355,24 @@
           </div>
         </div>
         <div class="flex gap-3 items-start">
+          <span class="text-lg shrink-0">🌱</span>
+          <div>
+            <div class="font-semibold text-zinc-900 mb-0.5">새신자 등록 (사진은 선택)</div>
+            <div class="text-zinc-500">출석 화면 맨 아래 <strong>🌱 새신자</strong> 카드의 <strong>+ 등록</strong>에서 이름을 적고, 원하면 사진을 찍거나 앨범에서 골라요. 새신자는 <strong>방문한 주일에만</strong> 보이고 출석은 <strong>28(새신자2)/50</strong>처럼 표시돼요.</div>
+          </div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <span class="text-lg shrink-0">📋</span>
+          <div>
+            <div class="font-semibold text-zinc-900 mb-0.5">새해 명단 바꾸기 (관리자)</div>
+            <div class="text-zinc-500">관리자로 로그인 → 위쪽 <strong>📋 명단</strong> → <strong>새 학년도 명단 만들기</strong>. 바뀐 반·교사·원아만 고치고 저장하면 새해부터 적용돼요. 지난 출석 기록은 그대로 남아요.</div>
+          </div>
+        </div>
+        <div class="flex gap-3 items-start">
           <span class="text-lg shrink-0">➕</span>
           <div>
-            <div class="font-semibold text-zinc-900 mb-0.5">학생 추가 · 메모</div>
-            <div class="text-zinc-500">로그인 후 반 이름 옆 <strong>＋</strong> 버튼으로 신입생 추가 (영구 저장). 학생 카드 <strong>📝</strong> 버튼으로 기도제목·알레르기 등 메모 기록 가능.</div>
+            <div class="font-semibold text-zinc-900 mb-0.5">원아 추가 · 메모</div>
+            <div class="text-zinc-500">원아 추가는 관리자가 <strong>📋 명단</strong>에서 해요(추가한 날부터 재적에 들어가요). 학생 카드 <strong>📝</strong> 버튼으로 기도제목·알레르기 등 메모 기록 가능.</div>
           </div>
         </div>
         <div class="flex gap-3 items-start">
@@ -364,27 +396,6 @@
     </div>
     <div class="px-5 pb-5">
       <button onclick="closeGuideModal()" class="w-full bg-blue-600 text-white font-medium py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-colors">확인</button>
-    </div>
-  </div>
-</div>
-
-<!-- 신입생 추가 모달 -->
-<div id="addModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4 hidden">
-  <div class="modal-enter bg-white rounded-2xl w-full max-w-sm shadow-2xl">
-    <div class="px-5 pt-5 pb-3 border-b border-zinc-100">
-      <h3 class="font-semibold text-zinc-900">신입생 추가</h3>
-    </div>
-    <div class="p-5 space-y-3">
-      <div>
-        <label class="text-xs font-medium text-zinc-600 block mb-1.5">이름</label>
-        <input type="text" id="newStudentName" placeholder="신입생 이름 입력"
-          onkeydown="if(event.key==='Enter')confirmAddStudent()"
-          class="w-full bg-zinc-50 border border-zinc-200 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="closeAddModal()" class="flex-1 bg-zinc-100 text-zinc-700 font-medium py-2.5 rounded-xl text-sm hover:bg-zinc-200 transition-colors">취소</button>
-        <button onclick="confirmAddStudent()" class="flex-1 bg-blue-600 text-white font-medium py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-colors">추가</button>
-      </div>
     </div>
   </div>
 </div>
@@ -435,9 +446,47 @@
   </div>
 </div>
 
+<!-- 명단 관리 모달 (관리자 전용) -->
+<div id="rosterModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3 hidden">
+  <div class="modal-enter bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh">
+    <div class="px-4 pt-4 pb-3 border-b border-zinc-100 flex items-center justify-between shrink-0">
+      <h3 class="text-sm font-semibold text-zinc-900">📋 명단 관리 (관리자 전용)</h3>
+      <button onclick="closeRosterMgr()" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-zinc-100 text-zinc-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="rosterBody" class="px-4 py-3 overflow-y-auto space-y-3 min-h-0"></div>
+    <div class="px-4 py-3 border-t border-zinc-100 flex gap-2 shrink-0">
+      <button onclick="closeRosterMgr()" class="flex-1 bg-zinc-100 text-zinc-700 font-medium py-2.5 rounded-xl text-sm hover:bg-zinc-200 transition-colors">닫기</button>
+      <button onclick="rmSave()" class="flex-1 bg-blue-600 text-white font-medium py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-colors">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 신입생 추가 모달 -->
+<div id="addModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4 hidden">
+  <div class="modal-enter bg-white rounded-2xl w-full max-w-sm shadow-2xl">
+    <div class="px-5 pt-5 pb-3 border-b border-zinc-100">
+      <h3 class="font-semibold text-zinc-900">원아 추가</h3>
+    </div>
+    <div class="p-5 space-y-3">
+      <div>
+        <label class="text-xs font-medium text-zinc-600 block mb-1.5">이름</label>
+        <input type="text" id="newStudentName" placeholder="원아 이름 입력"
+          onkeydown="if(event.key==='Enter')confirmAddStudent()"
+          class="w-full bg-zinc-50 border border-zinc-200 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeAddModal()" class="flex-1 bg-zinc-100 text-zinc-700 font-medium py-2.5 rounded-xl text-sm hover:bg-zinc-200 transition-colors">취소</button>
+        <button onclick="confirmAddStudent()" class="flex-1 bg-blue-600 text-white font-medium py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-colors">추가</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 새신자 등록 모달 -->
 <div id="newcomerModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4 hidden" onclick="if(event.target===this)closeNewcomerModal()">
-  <div class="modal-enter bg-white rounded-2xl w-full max-w-sm shadow-2xl">
+  <div class="modal-enter bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-y-auto" style="max-height:92vh">
     <div class="flex justify-between items-center border-b border-zinc-100 px-5 pt-5 pb-3">
       <h3 id="newcomerModalTitle" class="font-semibold text-zinc-900">새신자 등록</h3>
       <button onclick="closeNewcomerModal()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-zinc-100 text-zinc-400">
@@ -446,9 +495,22 @@
     </div>
     <div class="p-5 space-y-3">
       <input type="hidden" id="newcomerEditId" value="">
+      <div class="flex items-center gap-3">
+        <img id="ncPhotoPreview" alt="" class="w-20 h-20 rounded-xl object-cover bg-amber-50 ring-2 ring-amber-300 shrink-0">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-zinc-600 mb-1.5">사진 <span class="text-zinc-400 font-normal">(선택 · 없어도 등록돼요)</span></div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="pickNewcomerPhoto('camera')" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700">📷 사진 찍기</button>
+            <button type="button" onclick="pickNewcomerPhoto('album')" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700">🖼️ 찍어둔 사진 넣기</button>
+            <button type="button" id="ncPhotoRemove" onclick="clearNewcomerPhoto()" class="hidden text-xs font-medium px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600">사진 빼기</button>
+          </div>
+        </div>
+        <input type="file" id="ncPhotoCamera" accept="image/*" capture="environment" class="hidden" onchange="ncPhotoChosen(event)">
+        <input type="file" id="ncPhotoAlbum" accept="image/*" class="hidden" onchange="ncPhotoChosen(event)">
+      </div>
       <div>
         <label class="text-xs font-medium text-zinc-600 block mb-1">이름 <span class="text-rose-500">*</span></label>
-        <input id="newcomerName" type="text" placeholder="원아 이름" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <input id="newcomerName" type="text" oninput="updateNcPhotoPreview()" placeholder="원아 이름" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
       </div>
       <div class="grid grid-cols-2 gap-2">
         <div>
@@ -470,7 +532,8 @@
         <label class="text-xs font-medium text-zinc-600 block mb-1">메모</label>
         <textarea id="newcomerMemo" rows="3" placeholder="소개 경로 / 특이사항 등 (선택)" class="w-full bg-zinc-50 border border-zinc-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
       </div>
-      <div class="flex gap-2">
+      <div class="flex gap-2 sticky bottom-0 bg-white pt-2 pb-1 -mb-1">
+        <button id="newcomerDeleteBtn" onclick="deleteNewcomerFromModal()" class="hidden px-3 bg-rose-50 text-rose-600 font-medium py-2.5 rounded-xl text-sm hover:bg-rose-100 transition-colors">삭제</button>
         <button onclick="closeNewcomerModal()" class="flex-1 bg-zinc-100 text-zinc-700 font-medium py-2.5 rounded-xl text-sm hover:bg-zinc-200 transition-colors">취소</button>
         <button onclick="saveNewcomer()" class="flex-1 bg-blue-600 text-white font-medium py-2.5 rounded-xl text-sm hover:bg-blue-700 transition-colors">저장</button>
       </div>
@@ -543,7 +606,9 @@ const LS_PINS_KEY = 'songwol_class_pins';
 function loadPins() {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_PINS_KEY) || '{}');
-    return Object.assign({}, DEFAULT_PINS, saved);
+    let cfgPins = {};   // 관리자가 새로 만든 반의 PIN(해시) — 명단 설정에 함께 저장됨
+    try { cfgPins = ((typeof rosterCfg !== 'undefined' && rosterCfg) || JSON.parse(localStorage.getItem('songwol_roster_cfg') || '{}')).pins || {}; } catch (e) {}
+    return Object.assign({}, DEFAULT_PINS, cfgPins, saved);
   } catch { return Object.assign({}, DEFAULT_PINS); }
 }
 async function savePinOverride(role, newPin) {
@@ -600,7 +665,7 @@ const LS_SESSION_KEY = 'songwol_auth_session';
 // 2. 데이터 정의
 // ═══════════════════════════════════════════════════
 
-const ministryData = [
+const BASE_CLASSES = [
   { id:"red1",   className:"빨강1반", teacher:"박유미",  students:["박서엘","김현우","서하겸","노시훈"] },
   { id:"red2",   className:"빨강2반", teacher:"박현정",  students:["오서인","전안나","윤지윤"] },
   { id:"orange", className:"주황반",  teacher:"장미화",  students:["박유주","홍유안","윤지아","김예안"] },
@@ -611,7 +676,108 @@ const ministryData = [
   { id:"purple", className:"보라반",  teacher:"조혜숙",  students:["정윤재","신온리","정유나","최승아","오하임","정은우","오서준","이겸","전지한"] }
 ];
 
-const staffList = ["박성은","김명훈","유정일","강지선","김여진","최승희","노규훈","안다슬"];
+const BASE_STAFF = ["박성은","김명훈","유정일","강지선","김여진","최승희","노규훈","안다슬"];
+
+// ═══════════════════════════════════════════════════
+// 2-1. 명단(학년도) 구조 — 기본 명단 + 관리자가 만든 새 명단(적용 시작일부터)
+//   · ministryData / staffList 는 "선택한 날짜" 기준 명단입니다 (날짜 바꾸면 자동 갱신).
+//   · 지난 날짜의 출석은 그 날짜에 적용되던 명단 그대로 보존됩니다.
+// ═══════════════════════════════════════════════════
+const ministryData = [];
+const staffList = [];
+const BASE_KEY = '2000-01-01';
+const LS_ROSTER_CFG = 'songwol_roster_cfg';
+var rosterCfg = null;   // { versions:{시작일:{label,classes,staff}}, aliases:{옛이름:새이름}, pins:{반id:해시} }
+var _verCache = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const cleanName = s => String(s || '').replace(/['"`<>\\&]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+const safeText = s => String(s || '').replace(/['"`<>\\]/g, '').trim();
+const parseNames = t => {
+  const seen = new Set(), out = [];
+  String(t || '').split(/[\n,，、;；\t]+/).forEach(x => { const n = cleanName(x); if (n && !seen.has(n)) { seen.add(n); out.push(n); } });
+  return out;
+};
+const fmtYMD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function weekOf(ds) {            // 날짜 → 그 주 일요일
+  if (!ds) return '';
+  const d = new Date(ds + 'T00:00:00'); if (isNaN(d)) return '';
+  d.setDate(d.getDate() - d.getDay());
+  return fmtYMD(d);
+}
+
+function cfgNow() { return rosterCfg || lsGet(LS_ROSTER_CFG); }
+function invalidateRoster() { _verCache = null; }
+function getVersions() {
+  if (_verCache) return _verCache;
+  const vs = cfgNow().versions || {};
+  const map = { [BASE_KEY]: { label: '기본 명단 (2026학년도)', classes: BASE_CLASSES, staff: BASE_STAFF } };
+  Object.keys(vs).forEach(k => {
+    const v = vs[k];
+    if (v && Array.isArray(v.classes)) map[k] = { label: v.label, classes: v.classes, staff: Array.isArray(v.staff) ? v.staff : [] };
+  });
+  _verCache = Object.keys(map).sort().map(k => ({
+    key: k, isBase: k === BASE_KEY, label: map[k].label || (k.slice(0, 4) + '학년도 명단'),
+    classes: map[k].classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher || '', students: (c.students || []).slice() })),
+    staff: (map[k].staff || []).slice()
+  }));
+  return _verCache;
+}
+function rosterAt(d) {
+  const vs = getVersions(); let cur = vs[0];
+  vs.forEach(v => { if (v.key <= d) cur = v; });
+  return cur;
+}
+const classesAt = d => rosterAt(d).classes;
+const staffAt = d => rosterAt(d).staff;
+function syncRoster() {
+  const r = rosterAt(getDateKey());
+  ministryData.length = 0; r.classes.forEach(c => ministryData.push(c));
+  staffList.length = 0; r.staff.forEach(n => staffList.push(n));
+}
+// 여러 날짜에 걸친 화면(그리드·엑셀)용: 해당 날짜들에 쓰인 모든 반의 합집합 (최신 명단 순서 우선)
+function histClasses(dates) {
+  const keys = new Set(dates.map(d => rosterAt(d).key));
+  if (!keys.size) keys.add(rosterAt(getDateKey()).key);
+  const out = [], seen = {};
+  getVersions().filter(v => keys.has(v.key)).reverse().forEach(v => v.classes.forEach(c => {
+    if (!seen[c.id]) { seen[c.id] = 1; out.push({ id: c.id, className: c.className, teacher: c.teacher, students: [] }); }
+  }));
+  return out;
+}
+function histStaff(dates) {
+  const keys = new Set(dates.map(d => rosterAt(d).key));
+  if (!keys.size) keys.add(rosterAt(getDateKey()).key);
+  const out = [], seen = {};
+  getVersions().filter(v => keys.has(v.key)).reverse().forEach(v => v.staff.forEach(n => { if (!seen[n]) { seen[n] = 1; out.push(n); } }));
+  return out;
+}
+// 특정 날짜 기준 반(해당 날짜 명단)으로 재적 학생 목록을 구함 — 여러 날짜를 훑는 화면용
+const allOfAt = (cid, day, d) => allOf(classesAt(d).find(c => c.id === cid) || { id: cid, students: [] }, day || {}, d);
+// 새신자 표시 위치: 보라반 바로 아래 (없으면 마지막 반 아래)
+const anchorClassId = list => { const a = list.find(c => c.className === '보라반') || list[list.length - 1]; return a ? a.id : null; };
+
+// 이름 정정(오타 수정 등) — 옛 이름의 기록을 새 이름으로 이어붙임
+const aliasMap = () => cfgNow().aliases || {};
+function applyAliases(day) {
+  const al = aliasMap(), olds = Object.keys(al);
+  if (!olds.length || !day) return day;
+  Object.keys(day).forEach(cid => {
+    const c = day[cid]; if (!c || typeof c !== 'object') return;
+    ['attendance', 'guardians', 'reasons'].forEach(f => {
+      const m = c[f]; if (!m || typeof m !== 'object') return;
+      olds.forEach(o => { if (o in m) { const n = al[o]; if (!(n in m)) m[n] = m[o]; delete m[o]; } });
+    });
+  });
+  return day;
+}
+function withAliases(obj) {
+  const al = aliasMap(), olds = Object.keys(al);
+  if (!olds.length) return obj;
+  const o = Object.assign({}, obj);
+  olds.forEach(k => { if (o[k] !== undefined && o[al[k]] === undefined) o[al[k]] = o[k]; });
+  return o;
+}
 
 // ═══════════════════════════════════════════════════
 // 3. 기본 사진 (원본 유지)
@@ -700,6 +866,7 @@ async function firebaseBackend() {
       });
       await F.setDoc(rosterDoc(cid), { extra: updated });
     },
+    setRosterExtra: async (cid, extra) => { await ensureAuth(); return F.setDoc(rosterDoc(cid), { extra }); },
     deleteFromRoster: async (cid, name) => {
       await ensureAuth();
       const d = await F.getDoc(rosterDoc(cid));
@@ -710,6 +877,9 @@ async function firebaseBackend() {
     // [주차 확정 잠금] weekKey(해당 주 일요일 날짜, 'YYYY-MM-DD') 단위로 확정 상태 저장
     watchWeekLocks: cb => F.onSnapshot(F.doc(fdb, 'songwolMeta', 'weekLocks'), s => cb(s.exists() ? s.data() : {}), console.error),
     setWeekLock:    async (weekKey, info) => { await ensureAuth(); return F.setDoc(F.doc(fdb, 'songwolMeta', 'weekLocks'), { [weekKey]: info }, { merge: true }); },
+    // [명단 설정: 학년도별 명단 / 이름 정정 / 새 반 PIN]
+    watchRosterCfg: cb => F.onSnapshot(F.doc(fdb, 'songwolMeta', 'rosterCfg'), s => cb(s.exists() ? (s.data() || {}) : {}), console.error),
+    setRosterCfg:   async cfg => { await ensureAuth(); return F.setDoc(F.doc(fdb, 'songwolMeta', 'rosterCfg'), cfg, { merge: false }); },
     // [새신자 수기 등록]
     watchNewcomers: cb => F.onSnapshot(F.collection(fdb, 'songwolNewcomers'), s => { const m = {}; s.forEach(d => m[d.id] = d.data()); cb(m); }, console.error),
     addNewcomer:    async entry => { await ensureAuth(); const ref = F.doc(F.collection(fdb, 'songwolNewcomers')); await F.setDoc(ref, Object.assign({}, entry, { id: ref.id })); return ref.id; },
@@ -738,6 +908,12 @@ function claudeBackend(db) {
     // [주차 확정 잠금]
     watchWeekLocks: cb => db.doc('meta/weekLocks').onSnapshot(s => cb(s.exists ? Object.assign({}, s.data()) : {}), console.error),
     setWeekLock:    (weekKey, info) => mergeDoc(db.doc('meta/weekLocks'), { [weekKey]: info }),
+    // [중간에 들어온 원아]
+    watchRoster:    cb => db.collection('roster').onSnapshot(s => { const m = {}; s.docs.forEach(d => m[d.id] = d.data()); cb(m); }, console.error),
+    setRosterExtra: (cid, extra) => db.doc('roster/' + cid).set({ extra }),
+    // [명단 설정]
+    watchRosterCfg: cb => db.doc('meta/rosterCfg').onSnapshot(s => cb(s.exists ? Object.assign({}, s.data()) : {}), console.error),
+    setRosterCfg:   cfg => db.doc('meta/rosterCfg').set(cfg),
     // [새신자 수기 등록]
     watchNewcomers: cb => db.collection('newcomers').onSnapshot(s => { const m = {}; s.docs.forEach(d => m[d.id] = d.data()); cb(m); }, console.error),
     addNewcomer:    async entry => { const ref = db.collection('newcomers').doc(); await ref.set(Object.assign({}, entry, { id: ref.id })); return ref.id; },
@@ -908,6 +1084,7 @@ let currentEditingStudent = null;
 let activeTab = 'check';
 let unsubscribe = null;
 let remoteRoster = {};
+try { remoteRoster = JSON.parse(localStorage.getItem('songwol_roster_extra') || '{}') || {}; } catch (e) { remoteRoster = {}; } // 서버 연결 전/없을 때 쓰는 보관본
 let showReasons = true; // 결석사유 표시 토글
 
 // 쓰기 큐 (동시 저장 방지)
@@ -950,10 +1127,12 @@ const allOf = (cls, data, forDate) => {
   const base = cls.students;
   const rosterEntries = (remoteRoster[cls.id] || {}).extra || remoteRoster[cls.id] || [];
   const checkDate = forDate || getDateKey();
+  const verKey = rosterAt(checkDate).key; // 새 학년도 명단 이후엔, 이전 명단 때 추가된 원아는 새 명단에 직접 반영돼 있음
   const fromRemote = rosterEntries
     .filter(e => {
       const n = e.name || e;
       const join = e.joinDate || '2000-01-01';
+      if (verKey !== BASE_KEY && join < verKey) return false;
       const leave = e.leaveDate || '9999-12-31';
       return checkDate >= join && checkDate <= leave;
     })
@@ -977,13 +1156,15 @@ const isStudentActive = (cid, name, forDate) => {
 // 9. 사진 유틸리티
 // ═══════════════════════════════════════════════════
 
-const getCustomPhotos = () => sharedPhotos || lsGet('songwol_custom_photos');
-const getStudentMemos = () => sharedMemos || lsGet('songwol_student_memos');
+const getCustomPhotos = () => withAliases(sharedPhotos || lsGet('songwol_custom_photos'));
+const getStudentMemos = () => withAliases(sharedMemos || lsGet('songwol_student_memos'));
 
 function getStudentPhoto(name) {
   const c = getCustomPhotos();
   if (c[name]) return c[name];
   if (defaultPhotos[name]) return defaultPhotos[name];
+  const _al = aliasMap(), _old = Object.keys(_al).find(k => _al[k] === name && defaultPhotos[k]);
+  if (_old) return defaultPhotos[_old];
   // SVG 아이콘 (사진 없음)
   const first = name[0] || '?';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
@@ -1043,9 +1224,11 @@ window.addEventListener('DOMContentLoaded', async () => {
       this.value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
       showToast('주일을 선택 하세요.');
     }
+    statsYear = null; // 날짜(연도)를 바꾸면 현황 탭도 그 연도로
     setupRealtimeListener();
   });
 
+  syncRoster();
   switchTab('check');
   setupRealtimeListener();
   updateAuthUI();
@@ -1057,7 +1240,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     B.watchAll(h => { remoteHistory = h; if (activeTab === 'stats') renderStats(); });
     if (B.watchAppMemo) B.watchAppMemo(d => { sharedAppMemo = d; });
     if (B.watchWeekLocks) B.watchWeekLocks(l => { sharedWeekLocks = l; renderApp(); });
-    if (B.watchNewcomers) B.watchNewcomers(n => { sharedNewcomers = n; if (activeTab === 'newcomer') renderNewcomerList(); });
+    if (B.watchNewcomers) B.watchNewcomers(n => { sharedNewcomers = n; renderApp(); });
+    if (B.watchRosterCfg) B.watchRosterCfg(c => {
+      rosterCfg = c && Object.keys(c).length ? c : null;
+      if (rosterCfg) lsSet(LS_ROSTER_CFG, JSON.stringify(rosterCfg));
+      invalidateRoster(); CLASS_PINS = loadPins(); syncRoster(); renderApp(); updateAuthUI();
+    });
     setupRealtimeListener();
   }
   updateSyncBadge(); // B 초기화 완료 후 배지 업데이트
@@ -1069,6 +1257,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 function setupRealtimeListener() {
   if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+  syncRoster(); // 선택한 날짜에 적용되는 명단으로 갱신
   if (B) {
     currentAttendanceData = defaultStructure(); renderApp();
     unsubscribe = B.watchDay(getDateKey(), d => {
@@ -1080,7 +1269,7 @@ function setupRealtimeListener() {
           delete raw.blue1.attendance['김에담'];
         }
       }
-      currentAttendanceData = deepMerge(defaultStructure(), raw);
+      currentAttendanceData = deepMerge(defaultStructure(), applyAliases(raw));
       renderApp();
     });
     if (B.watchRoster) {
@@ -1101,7 +1290,7 @@ function setupRealtimeListener() {
 
 function loadFallbackData() {
   const saved = lsRaw(`songwol_infant_${getDateKey()}`);
-  try { currentAttendanceData = saved ? JSON.parse(saved) : defaultStructure(); }
+  try { currentAttendanceData = saved ? applyAliases(JSON.parse(saved)) : defaultStructure(); }
   catch (e) { currentAttendanceData = defaultStructure(); }
   renderApp();
 }
@@ -1203,15 +1392,8 @@ function renderApp() {
             const isP = !!data[cls.id].attendance[s];
             const hasMemo = canViewMemo() && memos[s] && memos[s].trim();
             const gn = ((data[cls.id].guardians || {})[s]) || 0;
-            const isExtra = !cls.students.includes(s);
-            const canDelete = currentRole === 'admin' && isExtra;
             return `
             <div class="child-card flex flex-col items-center min-w-0 relative">
-              ${canDelete ? `<button onclick="event.stopPropagation(); removeStudent('${cls.id}','${s}')"
-                title="${s} 삭제"
-                class="absolute -top-1 -right-1 z-10 w-5 h-5 flex items-center justify-center bg-rose-500 hover:bg-rose-600 text-white rounded-full shadow-sm transition-colors">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>` : ''}
               <div class="relative w-full aspect-square rounded-xl overflow-hidden ring-2 ${isP
                 ? 'ring-emerald-400'
                 : 'ring-zinc-200 opacity-60'} cursor-pointer select-none"
@@ -1251,7 +1433,7 @@ function renderApp() {
               })()}
             </div>`;
           }).join('')}
-          ${editable ? `
+          ${editable && currentRole === 'admin' ? `
           <div class="child-card flex flex-col items-center min-w-0">
             <button onclick="openAddModal('${cls.id}')"
               title="학생 추가"
@@ -1301,7 +1483,8 @@ function renderApp() {
     </div>`;
 
   document.getElementById('classListContainer').innerHTML = html;
-  document.getElementById('globalPresentCount').innerText = totalPresent;
+  const ncNow = ncCount(getDateKey());
+  document.getElementById('globalPresentCount').innerText = (totalPresent + ncNow) + (ncNow ? `(새신자${ncNow})` : '');
   document.getElementById('globalTotalCount').innerText = totalCount;
 
   if (activeTab === 'stats') renderStats();
@@ -1387,48 +1570,6 @@ window.clearAllAttendance = () => {
   patch.staff = { attendance: staffAtt };
   patchDay(patch);
   showToast('전체 출석체크가 해제되었습니다.');
-};
-
-// 신입생
-let addTarget = null;
-window.openAddModal = cid => {
-  addTarget = cid;
-  const i = document.getElementById('newStudentName'); i.value = '';
-  document.getElementById('addModal').classList.remove('hidden'); i.focus();
-};
-window.closeAddModal = () => { document.getElementById('addModal').classList.add('hidden'); addTarget = null; };
-window.confirmAddStudent = async () => {
-  const cid = addTarget, name = document.getElementById('newStudentName').value.trim();
-  if (!cid) return;
-  if (!name) return showToast('이름을 입력해주세요.');
-  if (!canEditClass(cid)) return showReadonlyToast();
-  if (allOf(ministryData.find(c => c.id === cid), currentAttendanceData).includes(name))
-    return showToast('이미 등록된 이름입니다.');
-  closeAddModal();
-  const joinDate = getDateKey();
-  if (B && B.addToRoster) {
-    await B.addToRoster(cid, name, joinDate);
-  }
-  patchDay({ [cid]: {
-    extraStudents: [...((currentAttendanceData[cid] || {}).extraStudents || []), name],
-    attendance: { [name]: true }
-  }});
-  showToast(`${name} 학생이 추가되었습니다.`);
-};
-
-window.removeStudent = async (cid, name) => {
-  if (currentRole !== 'admin') return showReadonlyToast();
-  if (!confirm(`"${name}" 학생을 제적 처리하시겠습니까?\n오늘(${getDateKey()}) 이후 재적에서 제외됩니다.`)) return;
-  const leaveDate = getDateKey();
-  if (B && B.removeFromRoster) {
-    await B.removeFromRoster(cid, name, leaveDate);
-  }
-  const cur = currentAttendanceData[cid] || {};
-  const extra = (cur.extraStudents || []).filter(n => n !== name);
-  const att = { ...(cur.attendance || {}) };
-  delete att[name];
-  patchDay({ [cid]: { extraStudents: extra, attendance: att } });
-  showToast(`${name} 학생이 제적 처리되었습니다.`);
 };
 
 // ═══════════════════════════════════════════════════
@@ -1538,6 +1679,7 @@ const sumG = (day, cls) => {
 
 function renderStats() {
   let tp = 0, ta = 0, tc = 0, tt = 0, tg = 0, html = '';
+  const ncWk = newcomersOfWeek(getDateKey()), nc = ncWk.length, ancId = anchorClassId(ministryData);
   ministryData.forEach(cls => {
     const cd = currentAttendanceData[cls.id] || { attendance: {} };
     const list = allOf(cls, currentAttendanceData);
@@ -1563,16 +1705,28 @@ function renderStats() {
         <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
       </div>
     </div>`;
+    // 새신자는 보라반 바로 아래에 별도로 표시
+    if (cls.id === ancId) html += `
+    <div class="flex items-center justify-between gap-3 p-3 bg-amber-50/60 rounded-xl ring-1 ring-amber-200/70">
+      <div class="min-w-0">
+        <div class="font-medium text-sm text-amber-800">🌱 새신자</div>
+        <div class="text-xs text-zinc-500 mt-0.5 truncate">${nc ? esc(ncWk.map(n => n.name).join(', ')) : '이 주일 새신자 없음'}</div>
+      </div>
+      <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-1 rounded-lg tabular-nums shrink-0">${nc}명</span>
+    </div>`;
   });
   document.getElementById('statsByClassContainer').innerHTML = html;
   document.getElementById('statTotal').innerText = tc + '명';
-  document.getElementById('statPresent').innerText = tp + '명';
+  document.getElementById('statPresent').innerText = (tp + nc) + (nc ? `(새신자${nc})` : '') + '명';
   document.getElementById('statAbsent').innerText = ta + '명';
   const ts = staffList.filter(n => ((currentAttendanceData.staff || {}).attendance || {})[n]).length;
+  document.getElementById('statStudentLine').innerHTML = `학생 출석현황 <b class="text-zinc-800 tabular-nums">${fmtAtt(tp, nc, tc)}</b>`;
   document.getElementById('statTeacher').innerText = `교사 ${tt}/${ministryData.length} · 스텝 ${ts}/${staffList.length} · 합계 ${tt + ts}명 출석`;
   document.getElementById('statGuardian').innerText = `👪 보호자 출석 ${tg}명`;
+  renderYearSelect();
   renderHistory();
   renderStudentGrid();
+  renderNewcomerHistory();
 }
 
 function collectDays() {
@@ -1596,18 +1750,19 @@ function collectDays() {
     return dayData;
   };
   Object.keys(remoteHistory).forEach(d => { days[d] = migrateDay(remoteHistory[d]); });
+  Object.keys(days).forEach(d => { if (days[d] && d !== getDateKey()) days[d] = applyAliases(clone(days[d])); });
   days[getDateKey()] = currentAttendanceData;
   return days;
 }
 
 function dayStats(day, forDate) {
   let p = 0, total = 0, g = 0;
-  ministryData.forEach(cls => {
+  classesAt(forDate || getDateKey()).forEach(cls => {
     const cd = (day || {})[cls.id] || { attendance: {} };
     allOf(cls, day || {}, forDate).forEach(s => { total++; if (cd.attendance && cd.attendance[s]) p++; });
     g += sumG(day, cls);
   });
-  return { p, total, g };
+  return { p, total, g, nc: ncCount(forDate || getDateKey()) };
 }
 
 function checkedDays() {
@@ -1621,11 +1776,24 @@ const dayLabel = d => {
   return `${d} (${date.toLocaleDateString('ko-KR', { weekday: 'short' })})`;
 };
 
+// 현황 탭 연도: 따로 고르지 않으면 보고 있는 출석 날짜의 연도(해가 바뀌면 자동으로 새 연도만 보임)
+let statsYear = null;
+const statsYearNow = () => statsYear || getDateKey().slice(0, 4);
+window.setStatsYear = y => { statsYear = (y && y !== getDateKey().slice(0, 4)) ? y : null; renderStats(); };
+const yearDays = () => { const y = statsYearNow(); return checkedDays().filter(r => r.d.slice(0, 4) === y); };
+function renderYearSelect() {
+  const el = document.getElementById('statsYearSelect'); if (!el) return;
+  const cur = statsYearNow();
+  const ys = [...new Set(checkedDays().map(r => r.d.slice(0, 4)).concat([getDateKey().slice(0, 4), cur]))].sort().reverse();
+  el.innerHTML = ys.map(y => `<option value="${y}"${y === cur ? ' selected' : ''}>${y}년</option>`).join('');
+  document.getElementById('statsYearHint').textContent = `${cur}년 기록만 보여요.`;
+}
+
 function renderHistory() {
-  const rows = checkedDays();
+  const rows = yearDays();
   const el = document.getElementById('historyContainer');
   if (!rows.length) {
-    el.innerHTML = `<div class="text-center py-8 text-sm text-zinc-400">아직 출석체크한 날이 없습니다.</div>`;
+    el.innerHTML = `<div class="text-center py-8 text-sm text-zinc-400">${statsYearNow()}년에는 아직 출석체크한 날이 없습니다.</div>`;
     return;
   }
   el.innerHTML = rows.map(r => {
@@ -1635,7 +1803,7 @@ function renderHistory() {
       class="p-3 bg-zinc-50 hover:bg-blue-50 rounded-xl ring-1 ring-black/5 cursor-pointer transition-colors">
       <div class="flex items-center justify-between">
         <span class="font-medium text-sm text-zinc-900">${dayLabel(r.d)}</span>
-        <span class="tabular-nums text-sm font-semibold text-blue-600">${r.p}<span class="text-zinc-400 font-normal"> / ${r.total}명</span></span>
+        <span class="tabular-nums text-sm font-semibold text-blue-600">${r.nc ? `${r.p + r.nc}(새신자${r.nc})` : r.p}<span class="text-zinc-400 font-normal"> / ${r.total}명</span></span>
       </div>
       <div class="progress-bar mt-2"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="text-xs text-amber-700 mt-1.5">👪 보호자 ${r.g}명</div>
@@ -1645,7 +1813,7 @@ function renderHistory() {
 
 function renderStudentGrid() {
   const el = document.getElementById('studentGridContainer');
-  const rows = checkedDays().slice().reverse();
+  const rows = yearDays().slice().reverse();
   if (!rows.length) {
     el.innerHTML = `<div class="text-center py-8 text-sm text-zinc-400">출석 기록이 없습니다.</div>`;
     return;
@@ -1722,10 +1890,11 @@ function renderStudentGrid() {
   let bodyHtml = '';
   const clsColspan = allDates.length + 4; // 이름+날짜들+출석률+출석+결석
 
-  ministryData.forEach((cls, ci) => {
-    // 반 학생 목록
-    const studentsSet = new Set(cls.students);
-    rows.forEach(r => allOf(cls, r.day, r.d).forEach(s => studentsSet.add(s)));
+  const gridCls = histClasses(allDates), gridAnchor = anchorClassId(gridCls);
+  gridCls.forEach((cls, ci) => {
+    // 반 학생 목록 (날짜별 명단의 합집합)
+    const studentsSet = new Set();
+    rows.forEach(r => allOfAt(cls.id, r.day, r.d).forEach(s => studentsSet.add(s)));
     const allStudents = [...studentsSet];
 
     // 교사 출석 데이터 먼저 집계 (반 헤더에 표시 + 합계용)
@@ -1769,7 +1938,7 @@ function renderStudentGrid() {
       const cells = allDates.map(d => {
         const dayData = rows.find(r => r.d === d);
         if (!dayData) return { s: 'na' };
-        const active = allOf(cls, dayData.day, d).includes(s);
+        const active = allOfAt(cls.id, dayData.day, d).includes(s);
         if (!active) return { s: 'na' };
         totalDays++;
         dateStu[d]++;
@@ -1798,6 +1967,22 @@ function renderStudentGrid() {
       bodyHtml += `<td class="${TD} text-rose-500 tabular-nums">${absent}</td>`;
       bodyHtml += `</tr>`;
     });
+
+    // 🌱 새신자: 보라반 바로 아래에 별도 구역 (반 출석 숫자에는 포함하지 않음)
+    if (cls.id === gridAnchor) {
+      const ncByDate = {}, ncAll = {};
+      allDates.forEach(d => { ncByDate[d] = newcomersOfWeek(d); ncByDate[d].forEach(n => { ncAll[n.id] = n; }); });
+      const ncIds = Object.keys(ncAll).sort((a, b) => (ncWeek(ncAll[a]) || '').localeCompare(ncWeek(ncAll[b]) || '') || ncAll[a].name.localeCompare(ncAll[b].name, 'ko'));
+      bodyHtml += `<tr class="cls-header-row"><td class="${TD} font-bold text-amber-800 text-left px-2 sticky left-0 z-[15] whitespace-nowrap bg-amber-100" style="left:0">🌱 새신자</td>`
+        + allDates.map(d => `<td class="${TD} bg-amber-100 text-amber-800 font-bold tabular-nums">${ncByDate[d].length || '–'}</td>`).join('')
+        + `<td class="${TD} bg-amber-100"></td><td class="${TD} bg-amber-100 text-amber-800 font-bold tabular-nums">${ncIds.length}</td><td class="${TD} bg-amber-100"></td></tr>`;
+      ncIds.forEach(id => {
+        const n = ncAll[id];
+        bodyHtml += `<tr class="bg-amber-50/40"><td class="${TD} font-medium text-amber-800 text-left px-2 ${STIC} bg-amber-50">${esc(n.name)}</td>`
+          + allDates.map(d => ncByDate[d].some(x => x.id === id) ? `<td class="${TD} bg-amber-50 text-amber-600 font-bold text-sm">◯</td>` : `<td class="${TD} bg-zinc-100 text-zinc-300 text-[10px]">–</td>`).join('')
+          + `<td class="${TD}"></td><td class="${TD} font-bold text-amber-600 tabular-nums">1</td><td class="${TD}"></td></tr>`;
+      });
+    }
   });
 
   // 스텝 구분 헤더
@@ -1808,12 +1993,12 @@ function renderStudentGrid() {
     <td class="border border-zinc-200 bg-teal-50"></td>
     <td class="border border-zinc-200 bg-teal-50"></td>
   </tr>`;
-  staffList.forEach((name, si) => {
+  histStaff(allDates).forEach((name, si) => {
     const rowBg = si % 2 === 0 ? 'bg-white' : 'bg-zinc-50/40';
     const nameBg = si % 2 === 0 ? 'bg-white' : 'bg-zinc-50';
     const cells = allDates.map(d => {
       const dayData = rows.find(r => r.d === d);
-      if (!dayData) return 'na';
+      if (!dayData || !staffAt(d).includes(name)) return 'na';
       dateSteT[d]++;
       const present = !!((dayData.day.staff || {}).attendance || {})[name];
       if (present) dateSteP[d]++;
@@ -1873,6 +2058,12 @@ function renderStudentGrid() {
 
   let footHtml = '';
   footHtml += makeFootRow('학생 합계',  'bg-slate-100', dateStu, dateStuP, 'text-emerald-600');
+  footHtml += `<tr class="bg-amber-50/60"><td class="${TD} font-bold text-amber-800 text-center ${STIC} bg-amber-50" style="left:0">🌱 새신자</td>`
+    + allDates.map(d => `<td class="${TD} text-amber-800 font-semibold tabular-nums">${ncCount(d)}</td>`).join('')
+    + `<td class="${TD}" colspan="3"><span class="text-amber-800 font-bold tabular-nums">${allDates.reduce((a, d) => a + ncCount(d), 0)}명</span></td></tr>`;
+  footHtml += `<tr class="bg-emerald-50/60"><td class="${TD} font-bold text-emerald-800 text-center ${STIC} bg-emerald-50" style="left:0">학생 출석</td>`
+    + allDates.map(d => `<td class="${TD} text-emerald-800 font-semibold tabular-nums text-[10px]">${fmtAtt(dateStuP[d], ncCount(d), dateStu[d])}</td>`).join('')
+    + `<td class="${TD}" colspan="3"></td></tr>`;
   footHtml += makeFootRow('교사 합계',  'bg-indigo-50', dateTeaT, dateTeaP, 'text-indigo-600');
   footHtml += makeFootRow('스텝 합계',  'bg-teal-50',   dateSteT, dateSteP, 'text-teal-600');
   footHtml += makeGuardianRow();
@@ -1909,506 +2100,696 @@ function renderStudentGrid() {
 // 18. 엑셀 다운로드
 // ═══════════════════════════════════════════════════
 
+// ═══════════════════════════════════════════════════════════════
+//  엑셀 내보내기 (ExcelJS 4.4.0) — 출석현황 / 일자별현황 / 결석사유 / 연간대시보드 / 새신자
+//  index.html 모듈 스코프의 기존 함수(checkedDays, allOf, histClasses …)를 그대로 사용합니다.
+// ═══════════════════════════════════════════════════════════════
+
+// ── 공통 상수 ──
+const XL_FONT = '맑은 고딕';        // 기본 글꼴
+const XL_LINE = 'D4D4D8';           // 얇은 테두리 색
+const XL_NAVY = '1F2A44';           // 헤더(진한 남색)
+const XL_NAVY2 = '2F3E63';          // 주차 헤더
+const XL_NAVY3 = '3F5180';          // 날짜 헤더
+// 반별 파스텔 팔레트 — bg: 반 이름·교사 행, tint: 학생 이름 칸
+const XL_CLS_PALETTE = [
+  { bg: 'FBD5DC', tint: 'FEF0F2' }, // 분홍
+  { bg: 'FFDDC1', tint: 'FFF4EA' }, // 살구
+  { bg: 'E4F0B8', tint: 'F4F9DD' }, // 연두빛 노랑 (새신자 호박색과 구분)
+  { bg: 'CDEFD6', tint: 'EDF9F0' }, // 초록
+  { bg: 'CBE3F8', tint: 'EBF4FC' }, // 하늘
+  { bg: 'D7D8F7', tint: 'EEEEFC' }, // 남보라
+  { bg: 'E6D3F4', tint: 'F5ECFB' }, // 보라
+  { bg: 'C6EEEA', tint: 'E8F8F6' }  // 민트
+];
+// 새신자 블록 색(호박색) — 반 색과 확실히 구분
+const XL_AMBER = { head: 'FCD34D', label: 'FDE68A', row: 'FFFBEB', tint: 'FEF3C7', text: '78350F', line: 'E9C46A' };
+
+const xlArgb = hex => 'FF' + String(hex).toUpperCase();
+const xlUniq = arr => [...new Set(arr)];
+const xlFrac = (p, t) => (t > 0 ? p / t : null); // 비율(소수) — 재적 0이면 null
+const xlDow = d => ['일', '월', '화', '수', '목', '금', '토'][new Date(d + 'T00:00:00').getDay()] || '';
+const xlWeekNo = d => Math.ceil(new Date(d + 'T00:00:00').getDate() / 7); // 그 달의 N주차 (기존 규칙 유지)
+const xlClone = o => JSON.parse(JSON.stringify(o));
+// 시트 이름: 31자 이하, : \ / ? * [ ] 제거
+const xlSafeName = s => String(s).replace(/[:\\\/\?\*\[\]]/g, '').slice(0, 31);
+
+// 셀 스타일만 지정 (값은 건드리지 않음)
+function xlStyle(cell, o) {
+  cell.font = {
+    name: XL_FONT, size: o.size || 10, bold: !!o.bold, italic: !!o.italic,
+    color: { argb: xlArgb(o.color || '111827') }
+  };
+  if (o.bg) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: xlArgb(o.bg) } };
+  const al = { horizontal: o.h || 'center', vertical: 'middle', wrapText: !!o.wrap };
+  if (o.shrink) al.shrinkToFit = true;
+  if (o.indent) al.indent = o.indent;
+  cell.alignment = al;
+  const b = { style: 'thin', color: { argb: xlArgb(o.bd || XL_LINE) } };
+  cell.border = { top: b, left: b, bottom: b, right: b };
+  if (o.fmt) cell.numFmt = o.fmt;
+}
+// 1-based (행, 열) 셀 쓰기. 빈 값은 null 로 두어 빈 셀로 만든다.
+function xlPut(ws, r, c, v, o) {
+  const cell = ws.getCell(r, c);
+  cell.value = (v === undefined || v === null || v === '') ? null : v;
+  xlStyle(cell, o || {});
+  return cell;
+}
+// 병합 셀: 범위 전체에 스타일을 먼저 깔고(테두리 유지), 값은 왼쪽 위 셀에만 쓴 뒤 병합
+function xlMerge(ws, r1, c1, r2, c2, v, o) {
+  for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) xlStyle(ws.getCell(r, c), o || {});
+  xlPut(ws, r1, c1, v, o);
+  if (r1 !== r2 || c1 !== c2) ws.mergeCells(r1, c1, r2, c2);
+}
+// 비율 셀 (숫자 + 0% 서식, 재적 0이면 '-')
+function xlPctCell(ws, r, c, p, t, o) {
+  const f = xlFrac(p, t);
+  if (f === null) xlPut(ws, r, c, '-', Object.assign({}, o, { color: '9CA3AF' }));
+  else xlPut(ws, r, c, f, Object.assign({}, o, { fmt: '0%' }));
+}
+// 시트 생성 (탭 색, 눈금선 끔, 틀 고정, 인쇄 설정 일괄)
+function xlAddSheet(wb, name, tab, opt) {
+  opt = opt || {};
+  const view = { showGridLines: false };
+  if (opt.fx || opt.fy) Object.assign(view, { state: 'frozen', xSplit: opt.fx || 0, ySplit: opt.fy || 0 });
+  const ps = {
+    paperSize: 9, orientation: opt.orient || 'landscape',      // A4
+    fitToPage: true, fitToWidth: 1, fitToHeight: 0,            // 가로 1쪽 맞춤
+    horizontalCentered: true,
+    margins: { left: 0.3, right: 0.3, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 }
+  };
+  if (opt.titleRows) ps.printTitlesRow = opt.titleRows;        // 머리글 행 반복 인쇄
+  return wb.addWorksheet(xlSafeName(name), {
+    properties: { tabColor: { argb: xlArgb(tab) }, defaultRowHeight: 18 },
+    views: [view],
+    pageSetup: ps,
+    headerFooter: { oddFooter: '&C&P / &N 쪽' }
+  });
+}
+// 1~2행: 제목(병합) + 기준일/생성일 안내줄(병합)
+function xlTitle(ws, title, sub, lastCol) {
+  xlMerge(ws, 1, 1, 1, lastCol, title, { bold: true, size: 18, color: XL_NAVY, bg: 'EAF0FB', bd: 'C7D2E8' });
+  ws.getRow(1).height = 34;
+  xlMerge(ws, 2, 1, 2, lastCol, sub, { size: 9, color: '4B5563', bg: 'F8FAFC' });
+  ws.getRow(2).height = 18;
+}
+// 헤더 한 줄 (진한 남색 + 흰색 굵은 글씨)
+function xlHeaderRow(ws, r, labels, startCol) {
+  labels.forEach((t, i) => xlPut(ws, r, (startCol || 1) + i, t, { bold: true, color: 'FFFFFF', bg: XL_NAVY, wrap: true, bd: XL_NAVY }));
+  ws.getRow(r).height = 30;
+}
+// 데이터 없음 안내 행
+function xlEmptyRow(ws, r, lastCol, msg) {
+  xlMerge(ws, r, 1, r, lastCol, msg || '데이터 없음', { italic: true, size: 11, color: '6B7280', bg: 'F9FAFB' });
+  ws.getRow(r).height = 40;
+}
+// 파일 내려받기 (Blob + <a download>)
+function xlDownload(buf, filename) {
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+// 새신자 연락처 등 개인정보는 로그인한 사람에게만 (앱의 사진 규칙과 동일)
+function xlCanSeePersonal() { try { return !!currentRole; } catch (e) { return true; } }
+// 이름 정정(alias) 맵
+function xlAliasMap() { try { return (typeof aliasMap === 'function' && aliasMap()) || {}; } catch (e) { return {}; } }
+// 등록된 새신자 전체 [{id,name,classId,visitDate,contact,memo,createdAt}]
+function xlAllNewcomers() {
+  try {
+    if (typeof getNewcomers === 'function') {
+      return Object.entries(getNewcomers() || {}).map(([id, v]) => Object.assign({ id }, v)).filter(n => n && n.name);
+    }
+  } catch (e) { /* 아래 대체 경로 사용 */ }
+  return [];
+}
+// 새신자의 방문 주(일요일)
+function xlNcWeek(n) {
+  try { if (typeof ncWeek === 'function') return ncWeek(n) || ''; } catch (e) { /* 무시 */ }
+  return n.visitDate ? weekOf(n.visitDate) : '';
+}
+
+// ═══════════════════════════════════════════════════════════════
 window.downloadExcel = async function() {
-  showToast('엑셀 파일을 준비하는 중…');
+  // ── 1. ExcelJS 불러오기 ──
+  let EJ;
+  try {
+    showToast('엑셀 파일을 준비하는 중…');
+    EJ = await loadExcelJS();
+    if (!EJ) throw new Error('ExcelJS missing');
+  } catch (e) {
+    console.error(e);
+    showToast('엑셀 도구를 불러오지 못했어요. 인터넷 연결을 확인해주세요.');
+    return;
+  }
 
-  const XLSX = await (async () => {
-    if (window.XLSX) return window.XLSX;
-    await new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
-      s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
+  try {
+    // ═══════════ 2. 데이터 준비 ═══════════
+    const todayStr = fmtYMD(new Date());
+    const AL = xlAliasMap();
+    const nm = n => AL[n] || n; // 이름 정정 반영
+
+    // 출석 기록이 있는 날(오래된 순). 원본 보호를 위해 복제한 뒤 이름 정정(applyAliases) 적용
+    const allRowsAll = checkedDays().slice().reverse()
+      .map(r => ({ d: r.d, day: applyAliases(xlClone(r.day || {})) }));
+    const ncAllAll = xlAllNewcomers();
+
+    // 연도별로 시트를 나눠 만든다 (연도가 섞여 출결이 중복돼 보이지 않게)
+    const years = [...new Set(allRowsAll.map(r => r.d.slice(0, 4))
+      .concat(ncAllAll.map(xlNcWeek).filter(Boolean).map(w => w.slice(0, 4))))].sort();
+    if (!years.length) years.push(todayStr.slice(0, 4));
+
+    const wb = new EJ.Workbook();
+    wb.creator = '송월교회 영아부';
+    wb.created = new Date();
+    const cmpWs = years.length > 1 ? xlAddSheet(wb, '📊연도별비교', '7C3AED', { orient: 'portrait' }) : null; // 맨 앞 시트(나중에 채움)
+    const yearSums = [];
+
+    const buildYear = yr => {
+    const rows = allRowsAll.filter(r => r.d.slice(0, 4) === yr);
+    const allDates = rows.map(r => r.d);
+    const N = rows.length;
+
+    // 날짜별 새신자 (그 주 일요일 기준) — 새신자는 학생 재적/출석률에 넣지 않고 따로 센다
+    const ncByDate = allDates.map(d => {
+      try { return newcomersOfWeek(weekOf(d)) || []; } catch (e) { return []; }
     });
-    return window.XLSX;
-  })();
+    const ncAll = ncAllAll.filter(n => { const w = xlNcWeek(n); return w ? w.slice(0, 4) === yr : yr === years[years.length - 1]; });
 
-  // ── 반별 파스텔 색상표 ──
-  const CLS_COLORS = [
-    { bg: 'FFF0F7', bd: 'FFB3D1' }, // 빨강1
-    { bg: 'FFF5F5', bd: 'FCA5A5' }, // 빨강2
-    { bg: 'FFF7ED', bd: 'FDBA74' }, // 주황
-    { bg: 'FEFCE8', bd: 'FDE047' }, // 노랑
-    { bg: 'F0FDF4', bd: '86EFAC' }, // 초록
-    { bg: 'EFF6FF', bd: '93C5FD' }, // 파랑1
-    { bg: 'EEF2FF', bd: 'A5B4FC' }, // 파랑2
-    { bg: 'FAF5FF', bd: 'D8B4FE' }, // 보라
-  ];
+    // 여러 날짜에 걸친 반·스텝 명단(해당 시점 명단 버전의 합집합)
+    const ncWeeks = ncAll.map(xlNcWeek).filter(Boolean);
+    const hist = histClasses(allDates);
+    const histAny = histClasses(allDates.concat(ncWeeks, [getDateKey()])); // 새신자 반 이름 찾기용
+    const histSt = histStaff(allDates);
+    const clsNameOf = id => { const c = histAny.find(c => c.id === id); return c ? c.className : ''; };
 
-  const wb  = XLSX.utils.book_new();
-  const rows = checkedDays().slice().reverse();
+    // 날짜별 통계 (시트1 합계·시트2·시트5 공용)
+    const stat = allDates.map((d, di) => ({
+      d, p: 0, total: 0, g: 0, tp: 0, tt: 0, sp: 0, st: 0, ncs: ncByDate[di], nc: ncByDate[di].length
+    }));
 
-  // ── 공통 border 헬퍼 ──
-  function bAll(rgb) {
-    const b = { style: 'thin', color: { rgb } };
-    return { top: b, bottom: b, left: b, right: b };
-  }
-  function bMed(rgb) {
-    const b = { style: 'medium', color: { rgb } };
-    return { top: b, bottom: b, left: b, right: b };
-  }
+    // 반별 매트릭스: 이름 목록 + 날짜별 상태(na/present/absent) + 교사 출석
+    const classData = hist.map((cls, ci) => {
+      // 날짜별 재적 학생: allOfAt 이 날짜별 명단 버전을 처리 (그 날 반이 없으면 null)
+      const act = rows.map(R => classesAt(R.d).some(c => c.id === cls.id)
+        ? xlUniq(allOfAt(cls.id, R.day, R.d).map(nm)) : null);
+      // 이름 목록 = 오래된 날짜부터 차례로 누적한 합집합
+      const names = [], seen = new Set();
+      act.forEach(a => a && a.forEach(n => { if (!seen.has(n)) { seen.add(n); names.push(n); } }));
 
-  const C = s => ({ horizontal: 'center', vertical: 'center', wrapText: s });
-
-  // ── 반별 색상 스타일 생성기 ──
-  function clsStyle(ci, bold) {
-    const col = CLS_COLORS[ci % CLS_COLORS.length];
-    return {
-      font: { bold: !!bold, sz: 9, color: { rgb: '1F2937' } },
-      fill: { fgColor: { rgb: col.bg } },
-      alignment: C(false),
-      border: bAll(col.bd),
-    };
-  }
-  function clsHdrStyle(ci) {
-    const col = CLS_COLORS[ci % CLS_COLORS.length];
-    return {
-      font: { bold: true, sz: 10, color: { rgb: '1E1B4B' } },
-      fill: { fgColor: { rgb: col.bg } },
-      alignment: C(false),
-      border: bMed(col.bd),
-    };
-  }
-  function clsSubStyle(ci) { // 소계 행
-    const col = CLS_COLORS[ci % CLS_COLORS.length];
-    return {
-      font: { bold: true, sz: 9, color: { rgb: '374151' } },
-      fill: { fgColor: { rgb: col.bd } }, // 테두리 색을 배경으로
-      alignment: C(false),
-      border: bMed(col.bd),
-    };
-  }
-
-  // ── 공통 스타일 팔레트 ──
-  const S = {
-    titleBig:  { font: { bold: true, sz: 20, color: { rgb: 'FF6B9D' }, name: 'Malgun Gothic' },
-                 fill: { fgColor: { rgb: 'FFF0F7' } },
-                 alignment: C(false), border: bAll('FFB3D1') },
-    subtitle:  { font: { bold: true, sz: 12, color: { rgb: '7C3AED' }, name: 'Malgun Gothic' },
-                 fill: { fgColor: { rgb: 'F5F3FF' } },
-                 alignment: C(false), border: bAll('C4B5FD') },
-    monthHdr:  { font: { bold: true, sz: 10, color: { rgb: 'FFFFFF' } },
-                 fill: { fgColor: { rgb: '3B82F6' } },
-                 alignment: C(false), border: bAll('1D4ED8') },
-    weekHdr:   { font: { bold: true, sz: 9, color: { rgb: '1E40AF' } },
-                 fill: { fgColor: { rgb: 'DBEAFE' } },
-                 alignment: C(false), border: bAll('93C5FD') },
-    dateHdr:   { font: { bold: true, sz: 9, color: { rgb: '374151' } },
-                 fill: { fgColor: { rgb: 'F8FAFC' } },
-                 alignment: C(false), border: bAll('CBD5E1') },
-    steHdr:    { font: { bold: true, sz: 10, color: { rgb: '0F766E' } },
-                 fill: { fgColor: { rgb: 'F0FDFA' } },
-                 alignment: C(false), border: bMed('5EEAD4') },
-    steRow:    { font: { sz: 9, color: { rgb: '0F766E' } },
-                 fill: { fgColor: { rgb: 'F0FDFA' } },
-                 alignment: C(false), border: bAll('99F6E4') },
-    stePres:   { font: { bold: true, sz: 11, color: { rgb: '0F766E' } },
-                 fill: { fgColor: { rgb: 'CCFBF1' } },
-                 alignment: C(false), border: bAll('5EEAD4') },
-    steSub:    { font: { bold: true, sz: 9, color: { rgb: '134E4A' } },
-                 fill: { fgColor: { rgb: '5EEAD4' } },
-                 alignment: C(false), border: bMed('0D9488') },
-    present:   { font: { bold: true, sz: 11, color: { rgb: '059669' } },
-                 fill: { fgColor: { rgb: 'ECFDF5' } },
-                 alignment: C(false), border: bAll('6EE7B7') },
-    absent:    { fill: { fgColor: { rgb: 'FFF1F2' } },
-                 alignment: C(false), border: bAll('FECDD3') },
-    naCell:    { font: { sz: 8, color: { rgb: 'D1D5DB' } },
-                 fill: { fgColor: { rgb: 'F3F4F6' } },
-                 alignment: C(false), border: bAll('E5E7EB') },
-    pctCell:   { font: { sz: 9, color: { rgb: '6B7280' } },
-                 fill: { fgColor: { rgb: 'F9FAFB' } },
-                 alignment: C(false), border: bAll('E5E7EB') },
-    okCell:    { font: { bold: true, sz: 9, color: { rgb: '059669' } },
-                 fill: { fgColor: { rgb: 'D1FAE5' } },
-                 alignment: C(false), border: bAll('6EE7B7') },
-    ngCell:    { font: { sz: 9, color: { rgb: 'E11D48' } },
-                 fill: { fgColor: { rgb: 'FFE4E6' } },
-                 alignment: C(false), border: bAll('FDA4AF') },
-    footStu:   { font: { bold: true, sz: 9, color: { rgb: '1E3A5F' } },
-                 fill: { fgColor: { rgb: 'DBEAFE' } },
-                 alignment: C(false), border: bMed('93C5FD') },
-    footTea:   { font: { bold: true, sz: 9, color: { rgb: '3730A3' } },
-                 fill: { fgColor: { rgb: 'EEF2FF' } },
-                 alignment: C(false), border: bMed('A5B4FC') },
-    footSte:   { font: { bold: true, sz: 9, color: { rgb: '134E4A' } },
-                 fill: { fgColor: { rgb: 'CCFBF1' } },
-                 alignment: C(false), border: bMed('5EEAD4') },
-    footGrd:   { font: { bold: true, sz: 9, color: { rgb: '92400E' } },
-                 fill: { fgColor: { rgb: 'FEF3C7' } },
-                 alignment: C(false), border: bMed('FCD34D') },
-    data:      { font: { sz: 9 }, alignment: C(false), border: bAll('E5E7EB') },
-    dataAlt:   { font: { sz: 9 }, fill: { fgColor: { rgb: 'F9FAFB' } },
-                 alignment: C(false), border: bAll('E5E7EB') },
-  };
-
-  function setCell(ws, r, c, v, s) {
-    const addr = XLSX.utils.encode_cell({ r, c });
-    ws[addr] = { v, s, t: typeof v === 'number' ? 'n' : 's' };
-    if (!ws['!ref']) ws['!ref'] = addr;
-    else {
-      const ref = XLSX.utils.decode_range(ws['!ref']);
-      ref.e.r = Math.max(ref.e.r, r); ref.e.c = Math.max(ref.e.c, c);
-      ws['!ref'] = XLSX.utils.encode_range(ref);
-    }
-  }
-  function merge(ws, r1, c1, r2, c2) {
-    if (!ws['!merges']) ws['!merges'] = [];
-    ws['!merges'].push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
-  }
-
-  // ── 날짜 → 월/주 구조 ──
-  const monthMap = {};
-  rows.forEach(r => {
-    const ym = r.d.slice(0, 7);
-    if (!monthMap[ym]) monthMap[ym] = {};
-    const dayNum = new Date(r.d + 'T00:00:00').getDate();
-    const wk = `${Math.ceil(dayNum / 7)}주`;
-    if (!monthMap[ym][wk]) monthMap[ym][wk] = [];
-    monthMap[ym][wk].push(r.d);
-  });
-  const allDates = rows.map(r => r.d);
-  const months = Object.keys(monthMap).sort();
-
-  // 월별 집계 (시트2 공유)
-  const mData = {};
-  rows.forEach(r => {
-    const ym = r.d.slice(0, 7);
-    if (!mData[ym]) mData[ym] = { days: 0, p: 0, count: 0, g: 0 };
-    mData[ym].days++; mData[ym].p += r.p; mData[ym].count += r.total; mData[ym].g += r.g;
-  });
-
-  // ─────────────────────────────────────────────────────
-  // 시트1: 영아부 출석현황
-  //   컬럼구조: 반(통합) | 이름 | 날짜들... | 출석률 | 출석 | 결석
-  // ─────────────────────────────────────────────────────
-  const ws1 = {};
-  const totalDateCols = allDates.length;
-  const totalCols1 = 2 + totalDateCols + 3; // 반 + 이름 + 날짜들 + 출석률+출석+결석
-  setCell(ws1, 0, 0, '🌸 송월교회 영아부 출석현황 🌸', S.titleBig);
-  merge(ws1, 0, 0, 0, totalCols1 - 1);
-  ws1['!rows'] = [{ hpt: 36 }, { hpt: 18 }, { hpt: 16 }, { hpt: 16 }];
-
-  // 헤더 3행 (반/이름은 rowspan3, 날짜 3행 구조)
-  setCell(ws1, 1, 0, '반',      S.monthHdr); merge(ws1, 1, 0, 3, 0);
-  setCell(ws1, 1, 1, '이름',    S.monthHdr); merge(ws1, 1, 1, 3, 1);
-  let hCol2 = 2;
-  months.forEach(ym => {
-    const wks = Object.keys(monthMap[ym]).sort((a, b) => +a[0] - +b[0]);
-    const cnt = wks.reduce((a, w) => a + monthMap[ym][w].length, 0);
-    setCell(ws1, 1, hCol2, parseInt(ym.slice(5)) + '월', S.monthHdr);
-    merge(ws1, 1, hCol2, 1, hCol2 + cnt - 1);
-    let wc = hCol2;
-    wks.forEach(wk => {
-      const ds = monthMap[ym][wk].slice().sort();
-      setCell(ws1, 2, wc, wk, S.weekHdr);
-      merge(ws1, 2, wc, 2, wc + ds.length - 1);
-      ds.forEach(d => { setCell(ws1, 3, wc, d.slice(5).replace('-', '/'), S.dateHdr); wc++; });
+      const cd = { cls, ci, names, cells: {}, teacher: [], p: 0, total: 0, g: 0, tp: 0, tt: 0 };
+      names.forEach(n => {
+        cd.cells[n] = rows.map((R, di) => {
+          if (!act[di] || !act[di].includes(n)) return { s: 'na' };
+          const cdata = R.day[cls.id] || {};
+          const present = !!(cdata.attendance || {})[n];
+          const gd = (cdata.guardians || {})[n] || 0;
+          stat[di].total++; cd.total++;
+          if (present) { stat[di].p++; cd.p++; }
+          stat[di].g += gd; cd.g += gd;
+          return { s: present ? 'present' : 'absent', reason: present ? '' : String((cdata.reasons || {})[n] || '').trim() };
+        });
+      });
+      cd.teacher = rows.map((R, di) => {
+        if (!act[di]) return 'na';
+        stat[di].tt++; cd.tt++;
+        if ((R.day[cls.id] || {}).teacherPresent) { stat[di].tp++; cd.tp++; return 'present'; }
+        return 'absent';
+      });
+      return cd;
     });
-    hCol2 += cnt;
-  });
-  setCell(ws1, 1, hCol2, '출석률', S.monthHdr); merge(ws1, 1, hCol2, 3, hCol2); hCol2++;
-  setCell(ws1, 1, hCol2, '출석',   S.monthHdr); merge(ws1, 1, hCol2, 3, hCol2); hCol2++;
-  setCell(ws1, 1, hCol2, '결석',   S.monthHdr); merge(ws1, 1, hCol2, 3, hCol2);
 
-  // 전체 합계용 집계 객체
-  const xStu  = {}, xStuP  = {}; // 학생
-  const xTeaT = {}, xTeaP  = {}; // 교사
-  const xSteT = {}, xSteP  = {}; // 스텝
-  const xGrd  = {};               // 보호자
-  allDates.forEach(d => {
-    xStu[d]=0; xStuP[d]=0; xTeaT[d]=0; xTeaP[d]=0;
-    xSteT[d]=0; xSteP[d]=0; xGrd[d]=0;
-  });
-
-  let dRow = 4;
-  const NC = 2 + totalDateCols; // 날짜 이후 통계 열 시작
-
-  ministryData.forEach((cls, ci) => {
-    const studentsSet = new Set(cls.students);
-    rows.forEach(r => allOf(cls, r.day, r.d).forEach(s => studentsSet.add(s)));
-    const allStudents = [...studentsSet];
-    if (!allStudents.length) return;
-
-    const hst  = clsHdrStyle(ci);
-    const nst  = clsStyle(ci, false);
-    const tst  = { font: { italic: true, sz: 9, color: { rgb: '4338CA' } },
-                   fill: { fgColor: { rgb: CLS_COLORS[ci % CLS_COLORS.length].bg } },
-                   alignment: C(false), border: bAll(CLS_COLORS[ci % CLS_COLORS.length].bd) };
-    const tPres = { font: { bold: true, sz: 11, color: { rgb: '4338CA' } },
-                    fill: { fgColor: { rgb: CLS_COLORS[ci % CLS_COLORS.length].bg } },
-                    alignment: C(false), border: bAll(CLS_COLORS[ci % CLS_COLORS.length].bd) };
-
-    const rowCount = allStudents.length + 1; // 학생 + 교사 1
-
-    // 반 이름 셀 (반 column, 학생수+교사 행 통합) — 반이름/교사 2줄
-    const hstWrap = Object.assign({}, hst, { alignment: { horizontal: 'center', vertical: 'center', wrapText: true } });
-    setCell(ws1, dRow, 0, cls.className + '\n' + cls.teacher, hstWrap);
-    if (rowCount > 1) merge(ws1, dRow, 0, dRow + rowCount - 1, 0);
-    // 반 셀 행높이: 2줄이 보이도록
-    if (!ws1['!rows']) ws1['!rows'] = [];
-    for (let ri = dRow; ri < dRow + rowCount; ri++) {
-      ws1['!rows'][ri] = ws1['!rows'][ri] || { hpt: 18 };
-    }
-
-    // 교사 행 (첫 번째)
-    setCell(ws1, dRow, 1, cls.teacher + ' (교사)', tst);
-    let tTeaP = 0, tTeaT = 0;
-    allDates.forEach((d, di) => {
-      const dayData = rows.find(r => r.d === d);
-      if (!dayData) { setCell(ws1, dRow, 2 + di, '–', S.naCell); return; }
-      xTeaT[d]++; tTeaT++;
-      const present = !!(dayData.day[cls.id] || {}).teacherPresent;
-      if (present) { xTeaP[d]++; tTeaP++; setCell(ws1, dRow, 2 + di, '◯', tPres); }
-      else { setCell(ws1, dRow, 2 + di, '', S.absent); }
+    // 스텝 매트릭스
+    const staffData = histSt.map(name => {
+      let p = 0, t = 0;
+      const cells = rows.map((R, di) => {
+        const att = (R.day.staff || {}).attendance || {};
+        if (!staffAt(R.d).includes(name)) return 'na'; // 그 날 명단에 없으면 해당 없음
+        stat[di].st++; t++;
+        if (att[name]) { stat[di].sp++; p++; return 'present'; }
+        return 'absent';
+      });
+      return { name, cells, p, t };
     });
-    const tPct = tTeaT ? Math.round(tTeaP / tTeaT * 100) + '%' : '-';
-    setCell(ws1, dRow, NC,   tPct,          S.pctCell);
-    setCell(ws1, dRow, NC+1, tTeaP,         S.okCell);
-    setCell(ws1, dRow, NC+2, tTeaT-tTeaP,   S.ngCell);
-    dRow++;
 
-    // 학생 행
-    allStudents.forEach((s) => {
-      setCell(ws1, dRow, 1, s, nst);
-      let totalP = 0, totalD = 0;
-      allDates.forEach((d, di) => {
-        const dayData = rows.find(r => r.d === d);
-        if (!dayData) { setCell(ws1, dRow, 2 + di, '–', S.naCell); return; }
-        const active = allOf(cls, dayData.day, d).includes(s);
-        if (!active) { setCell(ws1, dRow, 2 + di, '–', S.naCell); return; }
-        totalD++; xStu[d]++;
-        const present = !!((dayData.day[cls.id] || {}).attendance || {})[s];
-        if (present) { totalP++; xStuP[d]++; setCell(ws1, dRow, 2 + di, '◯', S.present); }
-        else {
-          const reason = ((dayData.day[cls.id] || {}).reasons || {})[s] || '';
-          const absentStyle = reason
-            ? Object.assign({}, S.absent, { font: { sz: 8, color: { rgb: 'DC2626' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } })
-            : S.absent;
-          setCell(ws1, dRow, 2 + di, reason || '', absentStyle);
+    // ═══════════ 3. 워크북 ═══════════
+    const baseDate = getDateKey();
+    const periodTxt = N ? `${allDates[0]} ~ ${allDates[N - 1]} (${N}주)` : '기록 없음';
+    const subLine = `${yr}년  ·  기준일 ${baseDate}  ·  집계기간 ${periodTxt}  ·  생성일 ${todayStr}`;
+    const multiYear = N ? allDates[0].slice(0, 4) !== allDates[N - 1].slice(0, 4) : false;
+
+    // ─────────────────────────────────────────────
+    // 시트 1: 📋출석현황 (반 | 이름 | 날짜들… | 출석률 | 출석 | 결석)
+    // ─────────────────────────────────────────────
+    {
+      const ws = xlAddSheet(wb, `${yr}년 📋출석현황`, '2563EB', { fx: 2, fy: 5, titleRows: '3:5' });
+      const C0 = 3;                          // 첫 날짜 열
+      const C_PCT = C0 + N, C_P = C0 + N + 1, C_A = C0 + N + 2;
+      const LAST = N ? C_A : 6;
+
+      xlTitle(ws, `🌸 송월교회 영아부 ${yr}년 출석현황`, subLine, LAST);
+      ws.getColumn(1).width = 12;
+      ws.getColumn(2).width = 14;
+
+      if (!N) {
+        xlEmptyRow(ws, 3, LAST, '데이터 없음 — 출석체크한 날이 아직 없어요.');
+      } else {
+        for (let i = 0; i < N; i++) ws.getColumn(C0 + i).width = 10;
+        ws.getColumn(C_PCT).width = 8; ws.getColumn(C_P).width = 7; ws.getColumn(C_A).width = 7;
+
+        // ── 헤더 3줄 (월 / 주차 / 날짜) ──
+        const H1 = { bold: true, color: 'FFFFFF', bg: XL_NAVY, wrap: true, bd: XL_NAVY };
+        const H2 = { bold: true, color: 'FFFFFF', bg: XL_NAVY2, bd: XL_NAVY };
+        const H3 = { bold: true, size: 9, color: 'FFFFFF', bg: XL_NAVY3, bd: XL_NAVY };
+        xlMerge(ws, 3, 1, 5, 1, '반', H1);
+        xlMerge(ws, 3, 2, 5, 2, '이름', H1);
+        let di = 0;
+        while (di < N) {
+          const ym = allDates[di].slice(0, 7);
+          let mj = di;
+          while (mj < N && allDates[mj].slice(0, 7) === ym) mj++;
+          const mLabel = (multiYear ? ym.slice(2, 4) + '년 ' : '') + (+ym.slice(5)) + '월';
+          xlMerge(ws, 3, C0 + di, 3, C0 + mj - 1, mLabel, H1);
+          let wi = di;
+          while (wi < mj) {
+            const wk = xlWeekNo(allDates[wi]);
+            let wj = wi;
+            while (wj < mj && xlWeekNo(allDates[wj]) === wk) wj++;
+            xlMerge(ws, 4, C0 + wi, 4, C0 + wj - 1, wk + '주', H2);
+            wi = wj;
+          }
+          di = mj;
         }
-        xGrd[d] += (((dayData.day[cls.id] || {}).guardians || {})[s]) || 0;
+        allDates.forEach((d, i) => xlPut(ws, 5, C0 + i, d.slice(5).replace('-', '/'), H3));
+        xlMerge(ws, 3, C_PCT, 5, C_PCT, '출석률', H1);
+        xlMerge(ws, 3, C_P, 5, C_P, '출석', H1);
+        xlMerge(ws, 3, C_A, 5, C_A, '결석', H1);
+
+        // ── 공용 셀 스타일 ──
+        const ST_NA = { size: 9, color: 'C4C4CC', bg: 'F4F4F5' };
+        const ST_PRES = { bold: true, size: 12, color: '16A34A', bg: 'F0FDF4' };
+        const ST_ABS = { bg: 'FFF1F2' };
+        const okSt = { bold: true, color: '15803D' };
+        const ngSt = { color: 'DC2626' };
+        // 날짜 셀 하나 (◯ / 결석 사유 / 빈 결석 / –)
+        const dateCell = (r, c, st, reason, presentStyle) => {
+          if (st === 'na') xlPut(ws, r, c, '–', ST_NA);
+          else if (st === 'present') xlPut(ws, r, c, '◯', presentStyle || ST_PRES);
+          else if (reason) {
+            xlPut(ws, r, c, reason, { size: 8, color: 'DC2626', bg: 'FFE4E6', wrap: true });
+            const lines = Math.ceil(reason.length / 6);
+            const need = Math.max(18, lines * 11 + 6);
+            if (need > (ws.getRow(r).height || 18)) ws.getRow(r).height = need;
+          } else xlPut(ws, r, c, null, ST_ABS);
+        };
+
+        let r = 6;
+        const spacer = () => { ws.getRow(r).height = 6; r++; };
+
+        // ── 반 블록: 교사 행 → 학생 행들, 반 칸은 세로 병합 ──
+        const renderClass = cd => {
+          const pal = XL_CLS_PALETTE[cd.ci % XL_CLS_PALETTE.length];
+          const top = r;
+          // 교사 행
+          xlPut(ws, r, 2, cd.cls.teacher ? cd.cls.teacher + ' (교사)' : '교사',
+            { bold: true, italic: true, color: '3730A3', bg: pal.bg, h: 'left', indent: 1 });
+          let tP = 0, tT = 0;
+          cd.teacher.forEach((st, i) => {
+            if (st !== 'na') { tT++; if (st === 'present') tP++; }
+            dateCell(r, C0 + i, st, '', { bold: true, size: 12, color: '16A34A', bg: pal.tint });
+          });
+          xlPctCell(ws, r, C_PCT, tP, tT, { color: '6B7280', bg: 'F9FAFB' });
+          xlPut(ws, r, C_P, tP, Object.assign({ bg: 'F0FDF4' }, okSt));
+          xlPut(ws, r, C_A, tT - tP, Object.assign({ bg: 'FFF1F2' }, ngSt));
+          r++;
+          // 학생 행
+          cd.names.forEach((n, si) => {
+            const cells = cd.cells[n];
+            xlPut(ws, r, 2, n, { color: '1F2937', bg: si % 2 ? 'FFFFFF' : pal.tint, h: 'left', indent: 1 });
+            let tp = 0, tt = 0;
+            cells.forEach((c, i) => {
+              if (c.s !== 'na') { tt++; if (c.s === 'present') tp++; }
+              dateCell(r, C0 + i, c.s, c.reason);
+            });
+            xlPctCell(ws, r, C_PCT, tp, tt, { color: '6B7280', bg: 'F9FAFB' });
+            xlPut(ws, r, C_P, tp, Object.assign({ bg: 'F0FDF4' }, okSt));
+            xlPut(ws, r, C_A, tt - tp, Object.assign({ bg: 'FFF1F2' }, ngSt));
+            r++;
+          });
+          // 반 칸: 반 이름 + 교사 (세로 병합)
+          xlMerge(ws, top, 1, r - 1, 1, cd.cls.className + (cd.cls.teacher ? '\n' + cd.cls.teacher : ''),
+            { bold: true, color: '1F2937', bg: pal.bg, wrap: true });
+        };
+
+        // ── 🌱 새신자 블록 (보라반 바로 아래, 반 통계에는 포함하지 않음) ──
+        const renderNewcomers = () => {
+          const A = XL_AMBER;
+          // 이름 기준으로 중복 제거: name → {방문한 날짜 열, 반}
+          const map = new Map();
+          ncByDate.forEach((list, i) => list.forEach(n => {
+            if (!map.has(n.name)) map.set(n.name, { name: n.name, first: i, visits: new Set(), classId: n.classId || '' });
+            const e = map.get(n.name);
+            e.visits.add(i);
+            if (!e.classId && n.classId) e.classId = n.classId;
+          }));
+          const list = [...map.values()].sort((a, b) => a.first - b.first || a.name.localeCompare(b.name, 'ko'));
+          const totalNc = stat.reduce((a, s) => a + s.nc, 0);
+
+          // 머리 행: 날짜별 새신자 인원수
+          xlMerge(ws, r, 1, r, 2, `🌱 새신자 (${list.length}명)`,
+            { bold: true, size: 11, color: A.text, bg: A.head, bd: A.line });
+          stat.forEach((s, i) => xlPut(ws, r, C0 + i, s.nc,
+            { bold: true, color: A.text, bg: A.head, bd: A.line, fmt: '0;-0;"-"' }));
+          xlPut(ws, r, C_PCT, null, { bg: A.head, bd: A.line });
+          xlPut(ws, r, C_P, totalNc, { bold: true, color: A.text, bg: A.head, bd: A.line });
+          xlPut(ws, r, C_A, null, { bg: A.head, bd: A.line });
+          ws.getRow(r).height = 22;
+          r++;
+
+          if (!list.length) {
+            xlMerge(ws, r, 1, r, LAST, '이 기간에 등록된 새신자가 없어요.',
+              { italic: true, size: 9, color: '92400E', bg: A.row, bd: A.line });
+            r++;
+            return;
+          }
+          list.forEach(e => {
+            xlPut(ws, r, 1, clsNameOf(e.classId) || null, { size: 9, color: A.text, bg: A.tint, bd: A.line });
+            xlPut(ws, r, 2, e.name, { bold: true, color: A.text, bg: A.row, h: 'left', indent: 1, bd: A.line });
+            for (let i = 0; i < N; i++) {
+              if (e.visits.has(i)) xlPut(ws, r, C0 + i, '◯', { bold: true, size: 12, color: '16A34A', bg: A.tint, bd: A.line });
+              else xlPut(ws, r, C0 + i, null, { bg: A.row, bd: A.line });
+            }
+            xlPut(ws, r, C_PCT, null, { bg: A.row, bd: A.line });
+            xlPut(ws, r, C_P, e.visits.size, { bold: true, color: '15803D', bg: A.tint, bd: A.line });
+            xlPut(ws, r, C_A, null, { bg: A.row, bd: A.line });
+            r++;
+          });
+        };
+
+        // ── 반 순서대로 출력, 앵커(보라반) 바로 뒤에 새신자 블록 ──
+        const anchorId = anchorClassId(hist);
+        let ncDone = false;
+        classData.forEach(cd => {
+          const shown = cd.names.length > 0;
+          if (shown) renderClass(cd);
+          if (cd.cls.id === anchorId) { renderNewcomers(); ncDone = true; spacer(); }
+          else if (shown) spacer();
+        });
+        if (!ncDone) { renderNewcomers(); spacer(); } // 앵커 반이 없을 때
+
+        // ── 스텝 블록 ──
+        if (staffData.length) {
+          const T = { bg: 'CCFBF1', tint: 'F0FDFA', text: '134E4A' };
+          const top = r;
+          staffData.forEach((s, si) => {
+            xlPut(ws, r, 2, s.name, { color: T.text, bg: si % 2 ? 'FFFFFF' : T.tint, h: 'left', indent: 1 });
+            s.cells.forEach((st, i) => dateCell(r, C0 + i, st, '', { bold: true, size: 12, color: '16A34A', bg: T.tint }));
+            xlPctCell(ws, r, C_PCT, s.p, s.t, { color: '6B7280', bg: 'F9FAFB' });
+            xlPut(ws, r, C_P, s.p, Object.assign({ bg: 'F0FDF4' }, okSt));
+            xlPut(ws, r, C_A, s.t - s.p, Object.assign({ bg: 'FFF1F2' }, ngSt));
+            r++;
+          });
+          xlMerge(ws, top, 1, r - 1, 1, '스텝', { bold: true, color: T.text, bg: T.bg, wrap: true });
+          spacer();
+        }
+
+        // ── 합계 영역 ──
+        const sum = f => stat.reduce((a, s) => a + f(s), 0);
+        const sP = sum(s => s.p), sT = sum(s => s.total), sNc = sum(s => s.nc);
+        // 합계 한 줄: 라벨(A:B 병합) + 날짜별 값 + 오른쪽 3칸
+        const footRow = (label, fill, color, valFn, right, o) => {
+          o = o || {};
+          xlMerge(ws, r, 1, r, 2, label, { bold: true, color, bg: fill, size: o.size });
+          stat.forEach((s, i) => {
+            const v = valFn(s);
+            xlPut(ws, r, C0 + i, v, Object.assign({ bold: true, color, bg: fill, size: o.cellSize || 10 }, o.cell || {},
+              typeof v === 'number' ? { fmt: '0' } : {}));
+          });
+          const R = right || {};
+          if (R.pct) xlPctCell(ws, r, C_PCT, R.pct[0], R.pct[1], { bold: true, color, bg: fill });
+          else xlPut(ws, r, C_PCT, null, { bg: fill });
+          xlPut(ws, r, C_P, R.p === undefined ? null : R.p, { bold: true, color, bg: fill, fmt: '0' });
+          xlPut(ws, r, C_A, R.a === undefined ? null : R.a, { bold: true, color, bg: fill, fmt: '0' });
+          if (o.height) ws.getRow(r).height = o.height;
+          r++;
+        };
+        const pt = (p, t) => (t > 0 ? p + '/' + t : '-');
+        const tP = sum(s => s.tp), tT = sum(s => s.tt);
+        const stP = sum(s => s.sp), stT = sum(s => s.st);
+        footRow('학생 재적', 'F1F5F9', '334155', s => s.total, {});
+        footRow('학생 출석', 'DBEAFE', '1E3A8A', s => s.p, { pct: [sP, sT], p: sP, a: sT - sP });
+        footRow('새신자', XL_AMBER.head, XL_AMBER.text, s => s.nc, { p: sNc });
+        footRow('출석 합계(새신자 포함)', 'C7D2FE', '1E1B4B', s => s.p + s.nc, { p: sP + sNc }, { size: 10, cellSize: 11 });
+        footRow('학생 출석현황', 'E0F2FE', '0C4A6E', s => fmtAtt(s.p, s.nc, s.total), {},
+          { cell: { size: 9, shrink: true }, height: 24 });
+        footRow('교사 합계', 'EEF2FF', '3730A3', s => pt(s.tp, s.tt), { pct: [tP, tT], p: tP, a: tT - tP });
+        footRow('스텝 합계', 'CCFBF1', '134E4A', s => pt(s.sp, s.st), { pct: [stP, stT], p: stP, a: stT - stP });
+        footRow('👪 보호자', 'FFEDD5', '9A3412', s => s.g, { p: sum(s => s.g) });
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // 시트 2: 📅일자별현황
+    // ─────────────────────────────────────────────
+    {
+      const ws = xlAddSheet(wb, `${yr}년 📅일자별현황`, '16A34A', { fy: 3, titleRows: '3:3' });
+      const heads = ['날짜', '학생 출석', '학생 재적', '출석률', '새신자', '새신자 명단', '출석 합계\n(새신자 포함)', '학생 출석현황', '교사 출석', '스텝 출석', '보호자(명)'];
+      const widths = [16, 10, 10, 9, 8, 26, 14, 16, 10, 10, 11];
+      widths.forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+      xlTitle(ws, `🌸 송월교회 영아부 ${yr}년 일자별 출석현황`, subLine, heads.length);
+      xlHeaderRow(ws, 3, heads);
+      if (!N) xlEmptyRow(ws, 4, heads.length, '데이터 없음 — 출석체크한 날이 아직 없어요.');
+      else {
+        let r = 4;
+        stat.forEach((s, i) => {
+          const bg = i % 2 ? 'F9FAFB' : 'FFFFFF';
+          const base = { bg };
+          xlPut(ws, r, 1, `${s.d} (${xlDow(s.d)})`, base);
+          xlPut(ws, r, 2, s.p, Object.assign({ bold: true, color: '15803D', fmt: '0' }, base));
+          xlPut(ws, r, 3, s.total, Object.assign({ fmt: '0' }, base));
+          xlPctCell(ws, r, 4, s.p, s.total, base);
+          const hasNc = s.nc > 0;
+          const ncSt = hasNc ? { bg: XL_AMBER.row, color: XL_AMBER.text, bold: true } : base;
+          xlPut(ws, r, 5, s.nc, Object.assign({ fmt: '0;-0;"-"' }, ncSt));
+          xlPut(ws, r, 6, hasNc ? s.ncs.map(n => n.name).join(', ') : null,
+            Object.assign({}, hasNc ? { bg: XL_AMBER.row, color: XL_AMBER.text } : base, { wrap: true, h: 'left', indent: 1 }));
+          xlPut(ws, r, 7, s.p + s.nc, Object.assign({ bold: true, fmt: '0' }, base));
+          xlPut(ws, r, 8, fmtAtt(s.p, s.nc, s.total), Object.assign({ size: 9, shrink: true }, base));
+          xlPut(ws, r, 9, s.tp, Object.assign({ fmt: '0' }, base));
+          xlPut(ws, r, 10, s.sp, Object.assign({ fmt: '0' }, base));
+          xlPut(ws, r, 11, s.g, Object.assign({ fmt: '0' }, base));
+          if (hasNc && s.ncs.length > 3) ws.getRow(r).height = 18 + 12 * Math.floor((s.ncs.length - 1) / 3);
+          r++;
+        });
+        // 합계 행
+        const sum = f => stat.reduce((a, s) => a + f(s), 0);
+        const FT = { bold: true, color: XL_NAVY, bg: 'DBEAFE', bd: '93C5FD' };
+        const p = sum(s => s.p), t = sum(s => s.total), nc = sum(s => s.nc);
+        xlPut(ws, r, 1, '합계', FT);
+        xlPut(ws, r, 2, p, Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 3, t, Object.assign({ fmt: '0' }, FT));
+        xlPctCell(ws, r, 4, p, t, FT);
+        xlPut(ws, r, 5, nc, Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 6, null, FT);
+        xlPut(ws, r, 7, p + nc, Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 8, '-', FT);
+        xlPut(ws, r, 9, sum(s => s.tp), Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 10, sum(s => s.sp), Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 11, sum(s => s.g), Object.assign({ fmt: '0' }, FT));
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // 시트 3: 📝결석사유 (최신 날짜부터)
+    // ─────────────────────────────────────────────
+    {
+      const ws = xlAddSheet(wb, `${yr}년 📝결석사유`, 'E11D48', { fy: 3, titleRows: '3:3', orient: 'portrait' });
+      [16, 14, 12, 44].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+      xlTitle(ws, `🌸 송월교회 영아부 ${yr}년 일자별 결석사유`, subLine, 4);
+      xlHeaderRow(ws, 3, ['날짜', '반', '학생 이름', '결석 사유']);
+      let r = 4, k = 0;
+      rows.slice().reverse().forEach(R => {
+        hist.forEach(cls => {
+          const reasons = (R.day[cls.id] || {}).reasons || {};
+          Object.entries(reasons).forEach(([name, reason]) => {
+            const txt = String(reason || '').trim();
+            if (!txt) return;
+            const bg = k++ % 2 ? 'F9FAFB' : 'FFFFFF';
+            xlPut(ws, r, 1, `${R.d} (${xlDow(R.d)})`, { bg });
+            xlPut(ws, r, 2, cls.className, { bg });
+            xlPut(ws, r, 3, name, { bg });
+            xlPut(ws, r, 4, txt, { bg, h: 'left', wrap: true, indent: 1 });
+            if (txt.length > 24) ws.getRow(r).height = 18 * Math.ceil(txt.length / 24);
+            r++;
+          });
+        });
       });
-      const pct = totalD ? Math.round(totalP / totalD * 100) + '%' : '-';
-      setCell(ws1, dRow, NC,   pct,           S.pctCell);
-      setCell(ws1, dRow, NC+1, totalP,         S.okCell);
-      setCell(ws1, dRow, NC+2, totalD-totalP,  S.ngCell);
-      dRow++;
-    });
+      if (r === 4) xlEmptyRow(ws, 4, 4, '입력된 결석 사유 없음');
+    }
 
-    // 반 사이 빈 행
-    dRow++;
-  });
+    // ─────────────────────────────────────────────
+    // 시트 4: 📊연간대시보드 (연도별 · 월별 · 반별)
+    // ─────────────────────────────────────────────
+    {
+      const ws = xlAddSheet(wb, `${yr}년 📊대시보드`, '7C3AED', { orient: 'portrait' });
+      [16, 12, 12, 12, 12, 12, 12].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+      xlTitle(ws, `🌸 송월교회 영아부 ${yr}년 출석 대시보드`, subLine, 7);
+      if (!N) xlEmptyRow(ws, 3, 7, '데이터 없음 — 출석체크한 날이 아직 없어요.');
+      else {
+        let r = 3;
+        const FT = { bold: true, color: XL_NAVY, bg: 'DBEAFE', bd: '93C5FD' };
+        const section = t => {
+          xlMerge(ws, r, 1, r, 7, t, { bold: true, size: 11, color: '4C1D95', bg: 'EDE9FE', h: 'left', indent: 1, bd: 'C4B5FD' });
+          ws.getRow(r).height = 22; r++;
+        };
+        // 합계 표 (연도/월 공통): key → {days,p,total,nc,g}
+        const group = keyFn => {
+          const m = {};
+          stat.forEach(s => {
+            const k = keyFn(s.d);
+            const o = m[k] || (m[k] = { days: 0, p: 0, total: 0, nc: 0, g: 0 });
+            o.days++; o.p += s.p; o.total += s.total; o.nc += s.nc; o.g += s.g;
+          });
+          return m;
+        };
+        const writeGroup = (m, labelFn) => {
+          const keys = Object.keys(m).sort();
+          const tot = { days: 0, p: 0, total: 0, nc: 0, g: 0 };
+          keys.forEach((k, i) => {
+            const o = m[k], bg = i % 2 ? 'F9FAFB' : 'FFFFFF';
+            xlPut(ws, r, 1, labelFn(k), { bg, bold: true });
+            [o.days, o.p, o.nc, o.total].forEach((v, j) => xlPut(ws, r, 2 + j, v, { bg, fmt: '0' }));
+            xlPctCell(ws, r, 6, o.p, o.total, { bg });
+            xlPut(ws, r, 7, o.g, { bg, fmt: '0' });
+            Object.keys(tot).forEach(f => { tot[f] += o[f]; });
+            r++;
+          });
+          xlPut(ws, r, 1, '합계', FT);
+          [tot.days, tot.p, tot.nc, tot.total].forEach((v, j) => xlPut(ws, r, 2 + j, v, Object.assign({ fmt: '0' }, FT)));
+          xlPctCell(ws, r, 6, tot.p, tot.total, FT);
+          xlPut(ws, r, 7, tot.g, Object.assign({ fmt: '0' }, FT));
+          r += 2;
+        };
+        const head7 = last => ['', '출석일수', '학생 출석', '새신자', '학생 재적', '출석률', '보호자'].map((t, i) => (i ? t : last));
 
-  // 스텝 섹션
-  setCell(ws1, dRow, 0, '스텝', S.steHdr);
-  merge(ws1, dRow, 0, dRow, totalCols1 - 1);
-  dRow++;
+        section('① 연도별 집계');
+        xlHeaderRow(ws, r, head7('연도')); r++;
+        writeGroup(group(d => d.slice(0, 4)), k => k + '년');
 
-  staffList.forEach((name) => {
-    setCell(ws1, dRow, 1, name, S.steRow);
-    let sP = 0, sT = 0;
-    allDates.forEach((d, di) => {
-      const dayData = rows.find(r => r.d === d);
-      if (!dayData) { setCell(ws1, dRow, 2 + di, '–', S.naCell); return; }
-      xSteT[d]++; sT++;
-      const present = !!((dayData.day.staff || {}).attendance || {})[name];
-      if (present) { xSteP[d]++; sP++; setCell(ws1, dRow, 2 + di, '◯', S.stePres); }
-      else { setCell(ws1, dRow, 2 + di, '', S.absent); }
-    });
-    const sPct = sT ? Math.round(sP / sT * 100) + '%' : '-';
-    setCell(ws1, dRow, NC,   sPct,   S.pctCell);
-    setCell(ws1, dRow, NC+1, sP,     S.okCell);
-    setCell(ws1, dRow, NC+2, sT-sP,  S.ngCell);
-    dRow++;
-  });
+        section('② 월별 집계');
+        xlHeaderRow(ws, r, head7('월')); r++;
+        writeGroup(group(d => d.slice(0, 7)), k => `${k.slice(0, 4)}년 ${+k.slice(5)}월`);
 
-  // 빈 행
-  dRow++;
+        section('③ 반별 누적 현황');
+        xlHeaderRow(ws, r, ['반', '담임', '학생 출석', '새신자', '학생 재적', '출석률', '보호자']); r++;
+        // 새신자는 등록된 반(classId) 기준으로 따로 집계 (반 통계에는 넣지 않음)
+        const ncPerClass = {};
+        let ncNoClass = 0;
+        stat.forEach(s => s.ncs.forEach(n => {
+          if (n.classId && hist.some(c => c.id === n.classId)) ncPerClass[n.classId] = (ncPerClass[n.classId] || 0) + 1;
+          else ncNoClass++;
+        }));
+        const tot = { p: 0, total: 0, nc: 0, g: 0 };
+        classData.forEach(cd => {
+          if (!cd.names.length) return;
+          const pal = XL_CLS_PALETTE[cd.ci % XL_CLS_PALETTE.length];
+          const nc = ncPerClass[cd.cls.id] || 0;
+          xlPut(ws, r, 1, cd.cls.className, { bg: pal.bg, bold: true });
+          xlPut(ws, r, 2, cd.cls.teacher || null, { bg: pal.tint });
+          xlPut(ws, r, 3, cd.p, { bg: pal.tint, fmt: '0' });
+          xlPut(ws, r, 4, nc, { bg: pal.tint, fmt: '0' });
+          xlPut(ws, r, 5, cd.total, { bg: pal.tint, fmt: '0' });
+          xlPctCell(ws, r, 6, cd.p, cd.total, { bg: pal.tint });
+          xlPut(ws, r, 7, cd.g, { bg: pal.tint, fmt: '0' });
+          tot.p += cd.p; tot.total += cd.total; tot.nc += nc; tot.g += cd.g;
+          r++;
+        });
+        if (ncNoClass > 0) { // 반이 지정되지 않은 새신자
+          const A = XL_AMBER;
+          xlPut(ws, r, 1, '(반 미정)', { bg: A.tint, color: A.text, bd: A.line });
+          xlPut(ws, r, 2, null, { bg: A.row, bd: A.line });
+          xlPut(ws, r, 3, null, { bg: A.row, bd: A.line });
+          xlPut(ws, r, 4, ncNoClass, { bg: A.row, color: A.text, bold: true, fmt: '0', bd: A.line });
+          xlPut(ws, r, 5, null, { bg: A.row, bd: A.line });
+          xlPut(ws, r, 6, null, { bg: A.row, bd: A.line });
+          xlPut(ws, r, 7, null, { bg: A.row, bd: A.line });
+          tot.nc += ncNoClass;
+          r++;
+        }
+        xlPut(ws, r, 1, '합계', FT);
+        xlPut(ws, r, 2, '-', FT);
+        xlPut(ws, r, 3, tot.p, Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 4, tot.nc, Object.assign({ fmt: '0' }, FT));
+        xlPut(ws, r, 5, tot.total, Object.assign({ fmt: '0' }, FT));
+        xlPctCell(ws, r, 6, tot.p, tot.total, FT);
+        xlPut(ws, r, 7, tot.g, Object.assign({ fmt: '0' }, FT));
+      }
+    }
 
-  // ─ 합계 4행 (숫자만, 출/명 표시 없음) ─
-  const makeFootRow1 = (label, labelSt, dateSt, presSt, totals, presents) => {
-    setCell(ws1, dRow, 0, label, labelSt);
-    setCell(ws1, dRow, 1, '',    labelSt);
-    allDates.forEach((d, di) => {
-      const t = totals[d], p = presents[d];
-      setCell(ws1, dRow, 2 + di, t > 0 ? p + '/' + t : '-', dateSt);
-    });
-    const aT = allDates.reduce((a,d)=>a+totals[d],0);
-    const aP = allDates.reduce((a,d)=>a+presents[d],0);
-    // 마지막 3칸: 합계를 "출석/제적" 형식으로 (출석률, 출석, 결석 대신)
-    setCell(ws1, dRow, NC,   aP + '/' + aT,  presSt);
-    setCell(ws1, dRow, NC+1, '',              presSt);
-    setCell(ws1, dRow, NC+2, '',              presSt);
-    dRow++;
-  };
+    // ─────────────────────────────────────────────
+    // 시트 5: 🌱새신자 (방문주일 순, 사진 제외)
+    // ─────────────────────────────────────────────
+    {
+      const ws = xlAddSheet(wb, `${yr}년 🌱새신자`, 'F59E0B', { fy: 3, titleRows: '3:3', orient: 'portrait' });
+      [18, 12, 14, 18, 40].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+      xlTitle(ws, `🌱 송월교회 영아부 ${yr}년 새신자 명단`, subLine, 5);
+      xlHeaderRow(ws, 3, ['방문주일', '이름', '반', '연락처', '메모']);
+      // 주(일요일) → 생성시각 → 이름 순
+      const list = ncAll.map(n => Object.assign({}, n, { _wk: xlNcWeek(n) }))
+        .sort((a, b) => (a._wk || '9999').localeCompare(b._wk || '9999') ||
+          (a.createdAt || 0) - (b.createdAt || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+      const canSee = xlCanSeePersonal();
+      if (!list.length) xlEmptyRow(ws, 4, 5, '등록된 새신자가 없어요.');
+      else {
+        let r = 4;
+        list.forEach((n, i) => {
+          const bg = i % 2 ? XL_AMBER.row : 'FFFFFF';
+          xlPut(ws, r, 1, n._wk ? `${n._wk} (${xlDow(n._wk)})` : '-', { bg });
+          xlPut(ws, r, 2, n.name, { bg, bold: true });
+          xlPut(ws, r, 3, clsNameOf(n.classId) || '미정', { bg, color: clsNameOf(n.classId) ? '111827' : '9CA3AF' });
+          xlPut(ws, r, 4, canSee ? (n.contact || null) : '🔒 로그인 후 확인', { bg, color: canSee ? '111827' : '9CA3AF' });
+          xlPut(ws, r, 5, n.memo || null, { bg, h: 'left', wrap: true, indent: 1 });
+          const memoLen = String(n.memo || '').length;
+          if (memoLen > 20) ws.getRow(r).height = 16 * Math.ceil(memoLen / 20) + 2;
+          r++;
+        });
+        xlMerge(ws, r, 1, r, 5, `총 ${list.length}명`, { bold: true, color: XL_AMBER.text, bg: XL_AMBER.head, bd: XL_AMBER.line });
+      }
+    }
 
-  makeFootRow1('학생 합계', S.footStu, S.data, S.footStu, xStu, xStuP);
-  makeFootRow1('교사 합계', S.footTea || S.footSte, S.data, S.footTea || S.footSte, xTeaT, xTeaP);
-  makeFootRow1('스텝 합계', S.footSte, S.data, S.footSte, xSteT, xSteP);
+    yearSums.push({ yr, days: N, p: stat.reduce((a, x) => a + x.p, 0), total: stat.reduce((a, x) => a + x.total, 0),
+      nc: stat.reduce((a, x) => a + x.nc, 0), g: stat.reduce((a, x) => a + x.g, 0) });
+    }; // buildYear 끝
 
-  // 보호자 합계
-  setCell(ws1, dRow, 0, '보호자', S.footGrd);
-  setCell(ws1, dRow, 1, '',       S.footGrd);
-  allDates.forEach((d, di) => setCell(ws1, dRow, 2 + di, xGrd[d] || '-', S.footGrd));
-  const totalGrd = allDates.reduce((a, d) => a + xGrd[d], 0);
-  setCell(ws1, dRow, NC,   totalGrd, S.footGrd);
-  setCell(ws1, dRow, NC+1, '',       S.footGrd);
-  setCell(ws1, dRow, NC+2, '',       S.footGrd);
+    years.slice().reverse().forEach(buildYear); // 최신 연도 시트가 앞에 오게
 
-  ws1['!cols'] = [{ wch: 12 }, { wch: 10 }, ...allDates.map(() => ({ wch: 6 })), { wch: 7 }, { wch: 5 }, { wch: 5 }];
-  ws1['!freeze'] = { xSplit: 1, ySplit: 4 }; // B열(이름) 고정, 타이틀+헤더 3행 고정
-  XLSX.utils.book_append_sheet(wb, ws1, '📋출석현황');
-
-  // ═══════════════════════════════════════════
-  // 시트2: 일자별 현황
-  // ═══════════════════════════════════════════
-  const ws2 = {};
-  const hdrs2 = ['날짜', '학생 출석', '전체 재적', '출석률(%)', '교사 출석', '스텝 출석', '보호자(명)'];
-  setCell(ws2, 0, 0, '🌸 송월교회 영아부 일자별 출석현황', S.titleBig);
-  merge(ws2, 0, 0, 0, hdrs2.length - 1);
-  ws2['!rows'] = [{ hpt: 36 }];
-  hdrs2.forEach((h, i) => setCell(ws2, 1, i, h, S.monthHdr));
-  rows.forEach((r, i) => {
-    const pct = r.total ? Math.round(r.p / r.total * 100) : 0;
-    const tp = ministryData.filter(c => !!(r.day[c.id] || {}).teacherPresent).length;
-    const sp = staffList.filter(n => !!((r.day.staff || {}).attendance || {})[n]).length;
-    const st = i % 2 === 0 ? S.data : S.dataAlt;
-    [r.d, r.p, r.total, pct + '%', tp, sp, r.g].forEach((v, ci) => setCell(ws2, 2 + i, ci, v, st));
-  });
-  // 합계 행
-  const d2r = 2 + rows.length;
-  setCell(ws2, d2r, 0, '합계', S.footStu);
-  const t2p = rows.reduce((a,r)=>a+r.p,0), t2t = rows.reduce((a,r)=>a+r.total,0);
-  const t2pct = t2t ? Math.round(t2p/t2t*100)+'%' : '-';
-  const t2tp = rows.reduce((a,r)=>a+ministryData.filter(c=>!!(r.day[c.id]||{}).teacherPresent).length,0);
-  const t2sp = rows.reduce((a,r)=>a+staffList.filter(n=>!!((r.day.staff||{}).attendance||{})[n]).length,0);
-  const t2g  = rows.reduce((a,r)=>a+r.g,0);
-  ['-', t2p, t2t, t2pct, t2tp, t2sp, t2g].forEach((v,ci) => setCell(ws2, d2r, ci, v, S.footStu));
-  ws2['!cols'] = [{ wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }];
-  XLSX.utils.book_append_sheet(wb, ws2, '📅일자별현황');
-
-  // ═══════════════════════════════════════════
-  // 시트3: 일자별 학생 결석사유
-  // ═══════════════════════════════════════════
-  const ws3r = {};
-  setCell(ws3r, 0, 0, '🌸 송월교회 영아부 일자별 결석사유', S.titleBig);
-  merge(ws3r, 0, 0, 0, 4);
-  ws3r['!rows'] = [{ hpt: 36 }];
-  const hdrs3r = ['날짜', '반', '학생 이름', '결석 사유'];
-  hdrs3r.forEach((h, i) => setCell(ws3r, 1, i, h, S.monthHdr));
-
-  let ws3rRow = 2;
-  rows.slice().reverse().forEach(r => {
-    let hasAny = false;
-    ministryData.forEach(cls => {
-      const reasons = (r.day[cls.id] || {}).reasons || {};
-      Object.entries(reasons).forEach(([name, reason]) => {
-        if (!reason || !reason.trim()) return;
-        const st = ws3rRow % 2 === 0 ? S.data : S.dataAlt;
-        setCell(ws3r, ws3rRow, 0, r.d, st);
-        setCell(ws3r, ws3rRow, 1, cls.className, st);
-        setCell(ws3r, ws3rRow, 2, name, st);
-        setCell(ws3r, ws3rRow, 3, reason.trim(), st);
-        ws3rRow++;
-        hasAny = true;
+    if (cmpWs) { // 연도별 비교표 (연도별 시트는 따로 있어요)
+      const ws = cmpWs;
+      [16, 12, 12, 12, 12, 12, 12].forEach((w, i) => { ws.getColumn(i + 1).width = w; });
+      xlTitle(ws, '🌸 송월교회 영아부 연도별 비교', `연도마다 시트가 따로 나뉘어 있어요 (예: ${years[years.length - 1]}년 📋출석현황)  ·  생성일 ${todayStr}`, 7);
+      xlHeaderRow(ws, 3, ['연도', '출석일수', '학생 출석', '새신자', '학생 재적', '출석률', '보호자']);
+      yearSums.sort((a, b) => a.yr.localeCompare(b.yr)).forEach((o, i) => {
+        const r = 4 + i, bg = i % 2 ? 'F9FAFB' : 'FFFFFF';
+        xlPut(ws, r, 1, o.yr + '년', { bg, bold: true });
+        [o.days, o.p, o.nc, o.total].forEach((v, j) => xlPut(ws, r, 2 + j, v, { bg, fmt: '0' }));
+        xlPctCell(ws, r, 6, o.p, o.total, { bg });
+        xlPut(ws, r, 7, o.g, { bg, fmt: '0' });
       });
-    });
-  });
+    }
 
-  if (ws3rRow === 2) {
-    setCell(ws3r, 2, 0, '입력된 결석 사유 없음', S.data);
-    merge(ws3r, 2, 0, 2, 3);
+    // ═══════════ 4. 파일 저장 ═══════════
+    const buf = await wb.xlsx.writeBuffer();
+    xlDownload(buf, `🌸송월교회_영아부_출석현황_${todayStr}.xlsx`);
+    showToast('엑셀 파일이 다운로드되었습니다! 🎉');
+  } catch (e) {
+    console.error(e);
+    showToast('엑셀 파일을 만들지 못했어요. 잠시 후 다시 시도해주세요.');
   }
-
-  ws3r['!cols'] = [{ wch: 12 }, { wch: 12 }, { wch: 10 }, { wch: 30 }];
-  ws3r['!freeze'] = { xSplit: 0, ySplit: 2 };
-  XLSX.utils.book_append_sheet(wb, ws3r, '📝결석사유');
-
-  // ═══════════════════════════════════════════
-  // 시트3: 연간 대시보드 (연도별+월별+반별 3개 표)
-  // ═══════════════════════════════════════════
-  const ws3 = {};
-  setCell(ws3, 0, 0, '🌸 송월교회 영아부 연간 출석 대시보드', S.titleBig);
-  merge(ws3, 0, 0, 0, 6);
-  ws3['!rows'] = [{ hpt: 36 }];
-
-  // ① 연도별 집계
-  let r3 = 2;
-  setCell(ws3, r3, 0, '① 연도별 집계', S.subtitle); merge(ws3, r3, 0, r3, 5); r3++;
-  ['연도', '출석일수', '총 출석', '총 재적', '출석률', '보호자'].forEach((h, i) => setCell(ws3, r3, i, h, S.monthHdr));
-  r3++;
-  const yearData = {};
-  rows.forEach(r => {
-    const yr = r.d.slice(0, 4);
-    if (!yearData[yr]) yearData[yr] = { days: 0, p: 0, count: 0, g: 0 };
-    yearData[yr].days++; yearData[yr].p += r.p; yearData[yr].count += r.total; yearData[yr].g += r.g;
-  });
-  const yrKeys = Object.keys(yearData).sort();
-  yrKeys.forEach((yr, i) => {
-    const y = yearData[yr];
-    const pct = y.count ? Math.round(y.p / y.count * 100) : 0;
-    const st = i % 2 === 0 ? S.data : S.dataAlt;
-    [yr + '년', y.days, y.p, y.count, pct + '%', y.g].forEach((v, ci) => setCell(ws3, r3, ci, v, st));
-    r3++;
-  });
-  // 연도 합계
-  const yrTotalP = yrKeys.reduce((a,yr)=>a+yearData[yr].p,0);
-  const yrTotalC = yrKeys.reduce((a,yr)=>a+yearData[yr].count,0);
-  const yrTotalD = yrKeys.reduce((a,yr)=>a+yearData[yr].days,0);
-  const yrTotalG = yrKeys.reduce((a,yr)=>a+yearData[yr].g,0);
-  ['합계', yrTotalD, yrTotalP, yrTotalC, yrTotalC?Math.round(yrTotalP/yrTotalC*100)+'%':'-', yrTotalG]
-    .forEach((v,ci) => setCell(ws3, r3, ci, v, S.footStu));
-  r3 += 2;
-
-  // ② 월별 집계
-  setCell(ws3, r3, 0, '② 월별 집계', S.subtitle); merge(ws3, r3, 0, r3, 5); r3++;
-  ['월', '출석일수', '학생 출석', '학생 재적', '출석률', '보호자'].forEach((h, i) => setCell(ws3, r3, i, h, S.monthHdr));
-  r3++;
-  const mKeys = Object.keys(mData).sort();
-  mKeys.forEach((ym, i) => {
-    const m = mData[ym];
-    const pct = m.count ? Math.round(m.p / m.count * 100) : 0;
-    const st = i % 2 === 0 ? S.data : S.dataAlt;
-    [parseInt(ym.slice(5)) + '월', m.days, m.p, m.count, pct + '%', m.g]
-      .forEach((v, ci) => setCell(ws3, r3, ci, v, st));
-    r3++;
-  });
-  const mTotalP = mKeys.reduce((a,ym)=>a+mData[ym].p,0);
-  const mTotalC = mKeys.reduce((a,ym)=>a+mData[ym].count,0);
-  const mTotalD = mKeys.reduce((a,ym)=>a+mData[ym].days,0);
-  const mTotalG = mKeys.reduce((a,ym)=>a+mData[ym].g,0);
-  ['합계', mTotalD, mTotalP, mTotalC, mTotalC?Math.round(mTotalP/mTotalC*100)+'%':'-', mTotalG]
-    .forEach((v,ci) => setCell(ws3, r3, ci, v, S.footStu));
-  r3 += 2;
-
-  // ③ 반별 누적 현황
-  setCell(ws3, r3, 0, '③ 반별 누적 현황', S.subtitle); merge(ws3, r3, 0, r3, 6); r3++;
-  ['반', '담임', '총 출석', '총 재적', '출석률', '보호자'].forEach((h, i) => setCell(ws3, r3, i, h, S.monthHdr));
-  r3++;
-  let clsTotalP3 = 0, clsTotalC3 = 0, clsTotalG3 = 0;
-  ministryData.forEach((cls, ci) => {
-    let p = 0, count = 0, g = 0;
-    rows.forEach(r => {
-      const cd = (r.day[cls.id] || {}).attendance || {};
-      allOf(cls, r.day, r.d).forEach(s => { count++; if (cd[s]) p++; });
-      g += Object.values((r.day[cls.id] || {}).guardians || {}).reduce((a,v)=>a+(v||0),0);
-    });
-    const pct = count ? Math.round(p / count * 100) : 0;
-    const st = clsStyle(ci, false);
-    clsTotalP3 += p; clsTotalC3 += count; clsTotalG3 += g;
-    [cls.className, cls.teacher, p, count, pct + '%', g].forEach((v, col) => setCell(ws3, r3, col, v, st));
-    r3++;
-  });
-  ['합계', '-', clsTotalP3, clsTotalC3, clsTotalC3?Math.round(clsTotalP3/clsTotalC3*100)+'%':'-', clsTotalG3]
-    .forEach((v,ci) => setCell(ws3, r3, ci, v, S.footStu));
-
-  ws3['!cols'] = [14, 10, 10, 10, 10, 10, 10].map(w => ({ wch: w }));
-  XLSX.utils.book_append_sheet(wb, ws3, '📊연간대시보드');
-
-  const today = new Date().toISOString().slice(0, 10);
-  XLSX.writeFile(wb, `🌸송월교회_영아부_출석현황_${today}.xlsx`);
-  showToast('엑셀 파일이 다운로드되었습니다! 🎉');
 };
 
 // ═══════════════════════════════════════════════════
@@ -2418,18 +2799,21 @@ window.downloadExcel = async function() {
 function buildSummaryText() {
   const data = currentAttendanceData;
   let tp = 0, tc = 0, tt = 0, tg = 0;
-  const lines = ministryData.map(cls => {
+  const wkKey = getDateKey(), ncN = ncCount(wkKey), ancId = anchorClassId(ministryData);
+  const lines = [];
+  ministryData.forEach(cls => {
     const cd = data[cls.id] || { attendance: {} };
     const list = allOf(cls, data);
     const pl = list.filter(s => cd.attendance[s]);
     tc += list.length; tp += pl.length;
     if (cd.teacherPresent) tt++;
     const g = sumG(data, cls); tg += g;
-    return `▪️ ${cls.className} (${cls.teacher} ${cd.teacherPresent ? '출석' : '결석'}, ${pl.length}/${list.length}명, 보호자 ${g}명)\n  - 출석: ${pl.length ? pl.join(', ') : '없음'}`;
+    lines.push(`▪️ ${cls.className} (${cls.teacher} ${cd.teacherPresent ? '출석' : '결석'}, ${pl.length}/${list.length}명, 보호자 ${g}명)\n  - 출석: ${pl.length ? pl.join(', ') : '없음'}`);
+    if (cls.id === ancId) lines.push(ncReportLine(wkKey)); // 보라반 밑에 새신자
   });
   const sp = staffList.filter(n => ((data.staff || {}).attendance || {})[n]);
   lines.push(`▪️ 스텝 (${sp.length}/${staffList.length}명)\n  - 출석: ${sp.length ? sp.join(', ') : '없음'}`);
-  return `[송월교회 영아부 출석현황]\n📅 날짜: ${getDateKey()}\n✨ 학생 출석: ${tp} / ${tc}명\n👩‍🏫 교사·스텝: ${tt + sp.length} / ${ministryData.length + staffList.length}명\n👪 보호자: ${tg}명\n\n` + lines.join('\n');
+  return `[송월교회 영아부 출석현황]\n📅 날짜: ${getDateKey()}\n✨ 학생 출석: ${fmtAtt(tp, ncN, tc)}명\n👩‍🏫 교사·스텝: ${tt + sp.length} / ${ministryData.length + staffList.length}명\n👪 보호자: ${tg}명\n\n` + lines.join('\n');
 }
 
 window.openSummary = () => {
@@ -2467,6 +2851,8 @@ function updateAuthUI() {
     document.getElementById('authBtnIcon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>';
     const pinBtn = document.getElementById('pinMgrBtn');
     if (pinBtn) pinBtn.classList.toggle('hidden', currentRole !== 'admin');
+    const rosterBtn = document.getElementById('rosterBtn');
+    if (rosterBtn) rosterBtn.classList.toggle('hidden', currentRole !== 'admin');
     const clearBtn = document.getElementById('clearAllBtn');
     if (clearBtn) clearBtn.classList.toggle('hidden', currentRole !== 'admin');
     const checkBtn = document.getElementById('checkAllBtn');
@@ -2478,6 +2864,8 @@ function updateAuthUI() {
     document.getElementById('authBtnIcon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>';
     const pinBtn = document.getElementById('pinMgrBtn');
     if (pinBtn) pinBtn.classList.add('hidden');
+    const rosterBtn = document.getElementById('rosterBtn');
+    if (rosterBtn) rosterBtn.classList.add('hidden');
     const clearBtn = document.getElementById('clearAllBtn');
     if (clearBtn) clearBtn.classList.add('hidden');
     const checkBtn = document.getElementById('checkAllBtn');
@@ -2724,7 +3112,7 @@ window.openAbsentReasonSummary = () => {
   const allRows = checkedDays().slice().reverse();
   let items = [];
   allRows.forEach(r => {
-    ministryData.forEach(cls => {
+    classesAt(r.d).forEach(cls => {
       const reasons = (r.day[cls.id] || {}).reasons || {};
       Object.entries(reasons).forEach(([name, reason]) => {
         if (reason && reason.trim()) {
@@ -2809,58 +3197,562 @@ window.resetPhotos = () => {
 };
 
 // ═══════════════════════════════════════════════════
-// 21-1. 새신자 수기 등록
+// 21-0. 명단 관리 (관리자 전용) — 해마다 바뀌는 명단을 코드 수정 없이 교체·수정
+// ═══════════════════════════════════════════════════
+let RM = null; // 편집 중인 명단 { origKey, key, label, isBase, isNew, dirty, classes:[{id,className,teacher,students,isNewCls,pin}], staff }
+
+function persistCfg(cfg) {
+  rosterCfg = cfg; invalidateRoster();
+  lsSet(LS_ROSTER_CFG, JSON.stringify(cfg));
+  CLASS_PINS = loadPins();
+  syncRoster();
+  if (B && B.setRosterCfg) queue(() => B.setRosterCfg(JSON.parse(JSON.stringify(cfg))));
+  renderApp(); updateAuthUI();
+}
+const cloneCfg = () => JSON.parse(JSON.stringify(cfgNow()));
+
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    s.onload = () => res(window.ExcelJS); s.onerror = () => rej(new Error('엑셀 도구를 불러오지 못했어요. 인터넷 연결을 확인해주세요.'));
+    document.head.appendChild(s);
+  });
+}
+
+// ── 붙여넣기/표 → 명단 변환 (순수 함수) ──
+// 한 줄 형식:  빨강1반(박유미): 박서엘, 김현우   /   스텝: 박성은, 김명훈
+function parseRosterText(text) {
+  const classes = []; let staff = [];
+  String(text || '').split(/\r?\n/).forEach(line => {
+    line = line.trim(); if (!line) return;
+    const m = line.match(/^(.+?)\s*[:：]\s*(.*)$/); if (!m) return;
+    const head = m[1].trim(), names = parseNames(m[2]);
+    if (/^(스텝|스태프|staff)$/i.test(head)) { staff = staff.concat(names); return; }
+    let className = head, teacher = '';
+    const h = head.match(/^(.*?)\s*[\(（\/]\s*([^)）]*)[\)）]?\s*$/);
+    if (h && h[1]) { className = h[1].trim(); teacher = cleanName(h[2]); }
+    className = cleanName(className); if (!className) return;
+    classes.push({ className, teacher, students: names });
+  });
+  return { classes, staff: [...new Set(staff)] };
+}
+// 표(2차원 배열) 형식: 반 | 교사 | 이름  (반 칸에 '스텝' 이라고 쓰면 스텝)
+function parseRosterRows(rows) {
+  rows = (rows || []).map(r => (r || []).map(x => String(x ?? '').trim())).filter(r => r.some(Boolean));
+  if (!rows.length) return { classes: [], staff: [] };
+  let ci = 0, ti = 1, ni = 2, start = 0;
+  const hdr = rows[0];
+  if (hdr.some(x => /^(반|반이름|반 이름)$/.test(x)) || hdr.some(x => /^(이름|원아|학생)/.test(x))) {
+    start = 1;
+    const f = re => hdr.findIndex(x => re.test(x));
+    const a = f(/^반/), b = f(/교사|담임|선생/), c = f(/^(이름|원아|학생)/);
+    if (a >= 0) ci = a; if (b >= 0) ti = b; if (c >= 0) ni = c;
+  }
+  const classes = [], idx = {}; let staff = [];
+  rows.slice(start).forEach(r => {
+    const cn = cleanName(r[ci]), tn = cleanName(r[ti]), names = parseNames(r[ni]);
+    if (!cn) return;
+    if (/^(스텝|스태프|staff)$/i.test(cn)) { staff = staff.concat(names.length ? names : (tn ? [tn] : [])); return; }
+    if (!(cn in idx)) { idx[cn] = classes.length; classes.push({ className: cn, teacher: '', students: [] }); }
+    const c = classes[idx[cn]];
+    if (tn && !c.teacher) c.teacher = tn;
+    names.forEach(n => { if (!c.students.includes(n)) c.students.push(n); });
+  });
+  return { classes, staff: [...new Set(staff)] };
+}
+function parseCSV(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  text = String(text || '').replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',' || ch === '\t') { row.push(cur); cur = ''; }
+    else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (ch !== '\r') cur += ch;
+  }
+  row.push(cur); rows.push(row);
+  return rows;
+}
+
+window.__logic = { parseRosterText, parseRosterRows, parseCSV, weekOf, fmtAtt: (...a) => fmtAtt(...a), rosterAt }; // 점검용
+function firstSundayOfYear(y) { const d = new Date(y, 0, 1); d.setDate(1 + (7 - d.getDay()) % 7); return fmtYMD(d); }
+function suggestNewKey() {
+  const vs = getVersions(), last = vs[vs.length - 1];
+  const y = Math.max(new Date().getFullYear(), last.key === BASE_KEY ? 0 : +last.key.slice(0, 4)) + 1;
+  return firstSundayOfYear(y);
+}
+const normCls = s => String(s || '').replace(/\s+/g, '');
+const newClassId = () => 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+
+// ── 반 화면의 ＋ 버튼(관리자 전용): 보고 있는 날짜부터 재적에 포함 ──
+let addTarget = null;
+window.openAddModal = cid => {
+  if (currentRole !== 'admin') return showReadonlyToast();
+  addTarget = cid;
+  const i = document.getElementById('newStudentName'); i.value = '';
+  document.getElementById('addModal').classList.remove('hidden'); i.focus();
+};
+window.closeAddModal = () => { document.getElementById('addModal').classList.add('hidden'); addTarget = null; };
+window.confirmAddStudent = async () => {
+  const cid = addTarget, name = document.getElementById('newStudentName').value.trim();
+  if (!cid) return;
+  if (currentRole !== 'admin') return showReadonlyToast();
+  if (!name) return showToast('이름을 입력해주세요.');
+  if (allOf(ministryData.find(c => c.id === cid), currentAttendanceData).includes(name))
+    return showToast('이미 등록된 이름입니다.');
+  closeAddModal();
+  const joinDate = getDateKey();
+  await rmWriteExtras(cid, rosterExtraOf(cid).concat([{ name, joinDate, leaveDate: '' }]));
+  patchDay({ [cid]: { attendance: { [name]: true } } });
+  showToast(`${name} 원아가 추가되었습니다. ${joinDate}부터 재적에 들어가요.`);
+};
+
+// ── 중간에 들어온 원아: 추가한 날(추가일)부터 재적에 포함 ──
+const LS_ROSTER_EXTRA = 'songwol_roster_extra';
+const normExtra = e => ({ name: String((e && e.name) || e || '').trim(), joinDate: (e && e.joinDate) || '2000-01-01', leaveDate: (e && e.leaveDate) || '' });
+const rosterExtraOf = cid => { const r = remoteRoster[cid]; return (Array.isArray(r) ? r : ((r || {}).extra || [])).map(normExtra).filter(e => e.name); };
+function verRange(key) { // 이 명단이 적용되는 기간 [from, to)
+  const vs = getVersions(), i = vs.findIndex(v => v.key === key);
+  return { from: key === BASE_KEY ? '' : key, to: i >= 0 && vs[i + 1] ? vs[i + 1].key : '9999-12-31' };
+}
+const extraInRange = (e, r) => e.joinDate >= r.from && e.joinDate < r.to;
+async function rmWriteExtras(cid, arr) {
+  remoteRoster = Object.assign({}, remoteRoster, { [cid]: { extra: arr } });
+  lsSet(LS_ROSTER_EXTRA, JSON.stringify(remoteRoster));
+  if (B && B.setRosterExtra) await queue(() => B.setRosterExtra(cid, arr));
+}
+
+function rmLoad(key) {
+  const v = getVersions().find(x => x.key === key) || getVersions()[0];
+  RM = { origKey: v.key, key: v.key, label: v.label, isBase: v.key === BASE_KEY, isNew: false, dirty: false,
+         classes: v.classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher, students: c.students.slice(),
+           extras: rosterExtraOf(c.id).filter(e => extraInRange(e, verRange(v.key))) })),
+         staff: v.staff.slice() };
+}
+window.openRosterMgr = function() {
+  if (currentRole !== 'admin') return showReadonlyToast();
+  rmLoad(rosterAt(getDateKey()).key);
+  rmRender();
+  document.getElementById('rosterModal').classList.remove('hidden');
+};
+window.closeRosterMgr = function() {
+  if (RM && RM.dirty && !confirm('저장하지 않은 변경이 있어요. 그래도 닫을까요?')) return;
+  document.getElementById('rosterModal').classList.add('hidden'); RM = null;
+};
+function rmCollect() {
+  if (!RM) return;
+  const g = id => document.getElementById(id);
+  if (g('rm_label')) RM.label = g('rm_label').value.trim();
+  if (g('rm_key') && !g('rm_key').disabled) RM.key = g('rm_key').value;
+  RM.classes.forEach((c, i) => {
+    if (!g('rm_cn_' + i)) return;
+    c.className = cleanName(g('rm_cn_' + i).value);
+    c.teacher = cleanName(g('rm_t_' + i).value);
+    c.students = parseNames(g('rm_s_' + i).value);
+    if (g('rm_pin_' + i)) c.pin = g('rm_pin_' + i).value.trim();
+    c.extras = (c.extras || []).map((x, k) => g(`rm_xn_${i}_${k}`)
+      ? { name: g(`rm_xn_${i}_${k}`).value, joinDate: g(`rm_xj_${i}_${k}`).value, leaveDate: g(`rm_xl_${i}_${k}`).value } : x);
+  });
+  if (g('rm_staff')) RM.staff = parseNames(g('rm_staff').value);
+}
+function rmRender() {
+  if (!RM) return;
+  const vs = getVersions();
+  const opts = vs.map(v => `<option value="${v.key}" ${v.key === RM.origKey ? 'selected' : ''}>${esc(v.label)} · ${v.isBase ? '처음부터' : v.key + '부터'}</option>`).join('')
+    + (RM.isNew ? `<option selected>✨ 새 명단 (저장 전)</option>` : '');
+  const inp = 'w-full bg-white border border-zinc-200 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+  const cfg = cfgNow(), al = cfg.aliases || {};
+  const total = RM.classes.reduce((a, c) => a + c.students.length + (c.extras || []).length, 0);
+  const bodyEl = document.getElementById('rosterBody'), keepTop = bodyEl.scrollTop;
+  const canDelVer = !RM.isNew && (!RM.isBase || (cfg.versions && cfg.versions[BASE_KEY]));
+  document.getElementById('rosterBody').innerHTML = `
+    <div class="text-xs text-zinc-600 bg-blue-50 ring-1 ring-blue-100 rounded-xl p-3 leading-relaxed">
+      💡 명단은 <b>적용 시작일</b>부터 쓰여요. 새해에는 <b>「새 학년도 명단 만들기」</b>를 누르면 지금 명단이 복사돼요.
+      바뀐 부분만 고쳐 저장하면 <b>지난 출석 기록은 예전 명단 그대로 보존</b>되고, 새해 날짜부터 새 명단이 보여요. 이미 만든 명단은 아래에서 골라 언제든 고칠 수 있어요.
+    </div>
+    <div class="space-y-2">
+      <label class="text-xs font-semibold text-zinc-600">고칠 명단 선택</label>
+      <select id="rm_ver" onchange="rmSwitch(this.value)" class="${inp}">${opts}</select>
+      <div class="flex gap-2">
+        <button onclick="rmNewVersion()" class="flex-1 text-xs font-medium py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">＋ 새 학년도 명단 만들기</button>
+        ${canDelVer ? `<button onclick="rmDelete()" class="text-xs font-medium px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 ring-1 ring-rose-200">${RM.isBase ? '기본값으로 되돌리기' : '이 명단 삭제'}</button>` : ''}
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="text-xs font-semibold text-zinc-600 block mb-1">명단 이름</label>
+        <input id="rm_label" value="${esc(RM.label)}" class="${inp}" placeholder="예: 2027학년도"></div>
+      <div><label class="text-xs font-semibold text-zinc-600 block mb-1">적용 시작일</label>
+        <input id="rm_key" type="date" value="${RM.key}" ${RM.isBase ? 'disabled' : ''} class="${inp} ${RM.isBase ? 'bg-zinc-100 text-zinc-400' : ''}"></div>
+    </div>
+    <details class="rounded-xl ring-1 ring-black/10 bg-zinc-50">
+      <summary class="cursor-pointer text-xs font-semibold text-zinc-700 px-3 py-2.5">📥 한꺼번에 넣기 (붙여넣기 · 엑셀/CSV 파일)</summary>
+      <div class="px-3 pb-3 space-y-2">
+        <p class="text-[11px] text-zinc-500 leading-relaxed">한 줄에 한 반씩 <b>반이름(담임): 이름, 이름…</b> 형식으로 쓰고, 스텝은 <b>스텝: 이름, 이름</b>. 같은 반 이름은 기존 반(PIN 포함)을 그대로 이어받아요. 넣은 내용으로 <b>전체가 바뀌어요</b>(저장 전까지는 확인만 가능).</p>
+        <textarea id="rm_paste" rows="6" class="${inp} font-mono text-xs" placeholder="빨강1반(박유미): 박서엘, 김현우, 서하겸&#10;주황반(장미화): 박유주, 홍유안&#10;스텝: 박성은, 김명훈"></textarea>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="rmApplyPaste()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-zinc-800 text-white">붙여넣은 내용으로 바꾸기</button>
+          <button onclick="rmShowText()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white ring-1 ring-zinc-300 text-zinc-700">현재 명단 글로 보기</button>
+          <button onclick="document.getElementById('rm_file').click()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-emerald-600 text-white">엑셀/CSV 파일 불러오기</button>
+          <button onclick="rmDownloadTemplate()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-white ring-1 ring-zinc-300 text-zinc-700">양식(CSV) 받기</button>
+        </div>
+        <input id="rm_file" type="file" accept=".xlsx,.csv,.txt" class="hidden" onchange="rmImportFile(event)">
+        <p class="text-[11px] text-zinc-400">파일 형식: 1행 제목(반, 교사, 이름) · 한 줄에 원아 1명 · 반 칸에 「스텝」이라고 쓰면 스텝으로 들어가요.</p>
+      </div>
+    </details>
+    <div class="space-y-2">
+      <div class="flex items-center justify-between"><span class="text-xs font-semibold text-zinc-600">반 · 담임 · 원아 (총 ${total}명)</span>
+        <button onclick="rmAddClass()" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 ring-1 ring-blue-200">＋ 반 추가</button></div>
+      ${RM.classes.map((c, i) => `
+      <div class="rounded-xl ring-1 ring-black/10 p-3 space-y-2 bg-zinc-50">
+        <div class="flex gap-2">
+          <input id="rm_cn_${i}" value="${esc(c.className)}" placeholder="반 이름" class="${inp} flex-1 font-semibold">
+          <input id="rm_t_${i}" value="${esc(c.teacher)}" placeholder="담임 교사" class="${inp} w-28">
+        </div>
+        <textarea id="rm_s_${i}" rows="3" placeholder="원아 이름 — 줄바꿈이나 쉼표(,)로 구분" class="${inp}">${esc(c.students.join('\n'))}</textarea>
+        ${(RM.isNew || c.isNewCls) ? '' : `<div class="rounded-lg bg-amber-50 ring-1 ring-amber-200 p-2 space-y-2">
+          <div class="text-[11px] font-semibold text-amber-800">🌱 중간에 들어온 원아 <span class="font-normal text-amber-700">(추가일부터 재적인원에 들어가요)</span></div>
+          ${(c.extras || []).map((x, k) => `<div class="bg-white rounded-lg ring-1 ring-amber-100 p-2 space-y-1.5">
+            <div class="flex gap-1.5">
+              <input id="rm_xn_${i}_${k}" value="${esc(x.name)}" placeholder="이름" class="${inp} flex-1 min-w-0">
+              <button onclick="rmDelExtra(${i},${k})" class="shrink-0 text-xs px-2.5 rounded-lg bg-white ring-1 ring-rose-200 text-rose-500">지우기</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="text-[10px] text-zinc-500">추가일<input id="rm_xj_${i}_${k}" type="date" value="${x.joinDate}" class="${inp} mt-0.5"></label>
+              <label class="text-[10px] text-zinc-500">나간 날 (없으면 비워요)<input id="rm_xl_${i}_${k}" type="date" value="${x.leaveDate || ''}" class="${inp} mt-0.5"></label>
+            </div>
+          </div>`).join('')}
+          <button onclick="rmAddExtra(${i})" class="w-full text-xs font-medium py-1.5 rounded-lg bg-white ring-1 ring-amber-300 text-amber-800">＋ 원아 추가 (${getDateKey()}부터 재적)</button>
+        </div>`}
+        ${c.isNewCls ? `<input id="rm_pin_${i}" type="password" inputmode="numeric" maxlength="4" value="${esc(c.pin || '')}" placeholder="이 반 로그인 PIN (숫자 4자리)" class="${inp}">` : ''}
+        <div class="flex items-center justify-between text-[11px] text-zinc-400">
+          <span>원아 ${c.students.length + (c.extras || []).length}명${(c.extras || []).length ? ' (중간 입학 ' + c.extras.length + '명 포함)' : ''}</span>
+          <span class="flex gap-1">
+            <button onclick="rmMove(${i},-1)" class="px-2 py-1 rounded bg-white ring-1 ring-zinc-200">↑</button>
+            <button onclick="rmMove(${i},1)" class="px-2 py-1 rounded bg-white ring-1 ring-zinc-200">↓</button>
+            <button onclick="rmRemoveClass(${i})" class="px-2 py-1 rounded bg-white ring-1 ring-rose-200 text-rose-500">반 삭제</button>
+          </span>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div>
+      <label class="text-xs font-semibold text-zinc-600 block mb-1">스텝 (줄바꿈이나 쉼표로 구분)</label>
+      <textarea id="rm_staff" rows="2" class="${inp}">${esc(RM.staff.join(', '))}</textarea>
+    </div>
+    <div class="rounded-xl ring-1 ring-black/10 p-3 space-y-2">
+      <div class="text-xs font-semibold text-zinc-600">✏️ 이름 정정 <span class="font-normal text-zinc-400">(오타를 고쳤을 때 예전 출석·사진·메모를 새 이름으로 이어붙여요)</span></div>
+      ${Object.keys(al).map(o => `<div class="flex items-center justify-between text-xs bg-zinc-50 rounded-lg px-2.5 py-1.5"><span>${esc(o)} → <b>${esc(al[o])}</b></span><button onclick="rmDelAlias(this.dataset.o)" data-o="${esc(o)}" class="text-rose-500 px-1">✕</button></div>`).join('')}
+      <div class="flex gap-1.5">
+        <input id="rm_al_from" placeholder="옛 이름" class="${inp}"><input id="rm_al_to" placeholder="새 이름" class="${inp}">
+        <button onclick="rmAddAlias()" class="shrink-0 text-xs font-medium px-3 rounded-lg bg-zinc-800 text-white">추가</button>
+      </div>
+    </div>`;
+  bodyEl.oninput = () => { if (RM) RM.dirty = true; };
+  bodyEl.scrollTop = keepTop;
+}
+window.rmSwitch = function(key) {
+  rmCollect();
+  if (RM && RM.dirty && !confirm('저장하지 않은 변경이 사라져요. 계속할까요?')) { rmRender(); return; }
+  rmLoad(key); rmRender();
+};
+window.rmAddExtra = function(i) {
+  if (currentRole !== 'admin') return showReadonlyToast();
+  rmCollect();
+  const r = verRange(RM.origKey), t = getDateKey();
+  RM.classes[i].extras = (RM.classes[i].extras || []).concat([{ name: '', joinDate: t < r.from ? r.from : t, leaveDate: '' }]);
+  RM.dirty = true; rmRender();
+  const k = RM.classes[i].extras.length - 1;
+  setTimeout(() => { const el = document.getElementById(`rm_xn_${i}_${k}`); if (el) el.focus(); }, 50);
+};
+window.rmDelExtra = function(i, k) {
+  rmCollect();
+  const x = RM.classes[i].extras[k];
+  if (x.name && !confirm(`"${x.name}" 원아를 명단에서 지울까요?\n(그만 나온 아이라면 지우지 말고 '나간 날'을 적어주세요. 지난 출석 기록이 그대로 남아요)`)) return;
+  RM.classes[i].extras.splice(k, 1); RM.dirty = true; rmRender();
+};
+window.rmNewVersion = function() {
+  rmCollect();
+  if (RM && RM.dirty && !confirm('저장하지 않은 변경이 있어요. 버리고 새 명단을 만들까요?')) return;
+  const vs = getVersions(), last = vs[vs.length - 1];
+  // 올해 중간에 추가(전입)된 원아도 새 명단에 이어받기 (제적된 원아 제외)
+  const extras = cid => ((remoteRoster[cid] || {}).extra || remoteRoster[cid] || [])
+    .filter(e => (e.joinDate || '2000-01-01') >= last.key && !e.leaveDate).map(e => e.name || e);
+  const key = suggestNewKey();
+  RM = { origKey: null, key, label: key.slice(0, 4) + '학년도', isBase: false, isNew: true, dirty: true,
+         classes: last.classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher,
+           students: [...new Set([...c.students, ...extras(c.id)])], extras: [] })),
+         staff: last.staff.slice() };
+  rmRender();
+  showToast('지금 명단을 복사해 새 명단을 만들었어요. 바뀐 부분을 고치고 저장하세요.');
+};
+window.rmAddClass = function() {
+  rmCollect();
+  RM.classes.push({ id: newClassId(), className: '', teacher: '', students: [], isNewCls: true, pin: '' });
+  RM.dirty = true; rmRender();
+};
+window.rmMove = function(i, d) {
+  rmCollect(); const j = i + d; if (j < 0 || j >= RM.classes.length) return;
+  [RM.classes[i], RM.classes[j]] = [RM.classes[j], RM.classes[i]]; RM.dirty = true; rmRender();
+};
+window.rmRemoveClass = function(i) {
+  rmCollect();
+  if (!confirm(`${RM.classes[i].className ? '"'+RM.classes[i].className+'" 반' : '이 반'}을 이 명단에서 뺄까요?\n(저장하면 이 명단이 적용되는 기간의 이 반 기록은 화면에서 보이지 않게 돼요)`)) return;
+  RM.classes.splice(i, 1); RM.dirty = true; rmRender();
+};
+function rmToText() {
+  const lines = RM.classes.map(c => `${c.className}${c.teacher ? '(' + c.teacher + ')' : ''}: ${c.students.join(', ')}`);
+  if (RM.staff.length) lines.push('스텝: ' + RM.staff.join(', '));
+  return lines.join('\n');
+}
+window.rmShowText = function() { rmCollect(); document.getElementById('rm_paste').value = rmToText(); };
+function rmApplyParsed(p) {
+  rmCollect();
+  if (!p.classes.length) return showToast('불러올 반 정보를 찾지 못했어요. 형식을 확인해주세요.');
+  const old = RM.classes.slice(), used = new Set();
+  RM.classes = p.classes.map(pc => {
+    const m = old.find(o => !used.has(o.id) && normCls(o.className) === normCls(pc.className));
+    if (m) { used.add(m.id); return { id: m.id, className: pc.className, teacher: pc.teacher || m.teacher, students: pc.students, isNewCls: m.isNewCls, pin: m.pin, extras: m.extras || [] }; }
+    return { id: newClassId(), className: pc.className, teacher: pc.teacher, students: pc.students, isNewCls: true, pin: '' };
+  });
+  if (p.staff.length) RM.staff = p.staff;
+  RM.imported = true; // 통째로 바꾼 경우엔 '추가일' 자동 분리를 하지 않음
+  RM.dirty = true; rmRender();
+  const n = RM.classes.reduce((a, c) => a + c.students.length, 0);
+  showToast(`반 ${RM.classes.length}개 · 원아 ${n}명을 불러왔어요. 확인 후 저장하세요.`);
+}
+window.rmApplyPaste = function() { rmApplyParsed(parseRosterText(document.getElementById('rm_paste').value)); };
+window.rmImportFile = async function(ev) {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  try {
+    let rows;
+    if (/\.xlsx$/i.test(f.name)) {
+      const EJ = await loadExcelJS(); const wb = new EJ.Workbook();
+      await wb.xlsx.load(await f.arrayBuffer());
+      const ws = wb.worksheets[0]; rows = [];
+      ws.eachRow({ includeEmpty: false }, row => { const a = []; for (let c = 1; c <= Math.max(3, row.cellCount); c++) a.push(row.getCell(c).text); rows.push(a); });
+    } else {
+      const buf = await f.arrayBuffer();
+      let t = new TextDecoder('utf-8').decode(buf);
+      if (t.includes('\uFFFD')) { try { t = new TextDecoder('euc-kr').decode(buf); } catch (e) {} }
+      rows = parseCSV(t);
+    }
+    rmApplyParsed(parseRosterRows(rows));
+  } catch (e) { console.error(e); showToast('파일을 읽지 못했어요: ' + (e.message || '형식을 확인해주세요')); }
+};
+window.rmDownloadTemplate = function() {
+  rmCollect();
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const lines = ['반,교사,이름'];
+  RM.classes.forEach(c => (c.students.length ? c.students : ['']).forEach(s => lines.push([q(c.className), q(c.teacher), q(s)].join(','))));
+  RM.staff.forEach(s => lines.push(['"스텝"', '""', q(s)].join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '영아부_명단_양식.csv';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+window.rmAddAlias = function() {
+  const o = cleanName(document.getElementById('rm_al_from').value), n = cleanName(document.getElementById('rm_al_to').value);
+  if (!o || !n || o === n) return showToast('옛 이름과 새 이름을 다르게 입력해주세요.');
+  rmCollect(); const cfg = cloneCfg(); cfg.aliases = cfg.aliases || {}; cfg.aliases[o] = n;
+  persistCfg(cfg); rmRender(); showToast(`${o} → ${n} 이어붙이기를 저장했어요.`);
+};
+window.rmDelAlias = function(o) {
+  rmCollect(); const cfg = cloneCfg(); if (cfg.aliases) delete cfg.aliases[o]; persistCfg(cfg); rmRender();
+};
+window.rmDelete = function() {
+  if (!RM || RM.isNew) return;
+  const msg = RM.isBase ? '기본 명단을 처음 상태로 되돌릴까요?' : `"${RM.label}" 명단을 삭제할까요?\n이 명단이 적용되던 날짜는 바로 앞 명단을 따르게 돼요.`;
+  if (!confirm(msg)) return;
+  const cfg = cloneCfg(); if (cfg.versions) delete cfg.versions[RM.origKey];
+  persistCfg(cfg); rmLoad(rosterAt(getDateKey()).key); rmRender(); showToast('삭제했어요.');
+};
+window.rmSave = async function() {
+  if (currentRole !== 'admin') return showReadonlyToast(); // 명단 추가·수정은 관리자만
+  if (!RM) return; rmCollect();
+  // 현재 명단에 이름을 직접 적어 넣은 새 원아는 '보고 있는 날짜부터' 재적으로 처리 (지난 출석 인원이 바뀌지 않게)
+  const todayStr = getDateKey(), movedNames = []; // '추가한 날' = 지금 보고 있는 출석 날짜 (예전 ＋ 추가와 같은 기준)
+  if (!RM.isNew && !RM.imported && rosterAt(todayStr).key === RM.origKey) {
+    const orig = getVersions().find(v => v.key === RM.origKey), rg = verRange(RM.origKey);
+    RM.classes.forEach(c => {
+      const o = orig && orig.classes.find(x => x.id === c.id); if (!o || c.isNewCls) return;
+      const added = c.students.filter(n => !o.students.includes(n));
+      added.forEach(n => {
+        c.extras = c.extras || [];
+        if (!c.extras.some(x => cleanName(x.name) === n)) c.extras.push({ name: n, joinDate: todayStr < rg.from ? rg.from : todayStr, leaveDate: '' });
+        movedNames.push(n);
+      });
+      c.students = c.students.filter(n => !added.includes(n));
+    });
+  }
+  RM.classes.forEach(c => { c.extras = (c.extras || []).map(x => ({ name: cleanName(x.name), joinDate: x.joinDate, leaveDate: x.leaveDate || '' })).filter(x => x.name); });
+  const key = RM.key, label = RM.label || (key.slice(0, 4) + '학년도 명단');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return showToast('적용 시작일을 정해주세요.');
+  if (getVersions().some(v => v.key === key && v.key !== RM.origKey)) return showToast('같은 시작일의 명단이 이미 있어요. 날짜를 바꾸거나 그 명단을 고쳐주세요.');
+  if (!RM.classes.length) return showToast('반이 하나는 있어야 해요.');
+  const names = new Set(), seen = {};
+  for (const c of RM.classes) {
+    if (!c.className) return showToast('반 이름이 비어 있는 반이 있어요.');
+    if (names.has(normCls(c.className))) return showToast(`"${c.className}" 반 이름이 겹쳐요.`);
+    names.add(normCls(c.className));
+    for (const s of c.students) {
+      if (seen[s]) return showToast(`"${s}" 이름이 ${seen[s]}과(와) ${c.className}에 중복돼요. 구분되게 고쳐주세요(예: ${s}A).`);
+      seen[s] = c.className;
+    }
+  }
+  for (const c of RM.classes) {
+    for (const x of c.extras) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.joinDate)) return showToast(`"${x.name}" 원아의 추가일을 정해주세요.`);
+      if (x.leaveDate && x.leaveDate < x.joinDate) return showToast(`"${x.name}" 원아의 나간 날이 추가일보다 빨라요.`);
+      if (x.leaveDate) continue;
+      if (seen[x.name]) return showToast(`"${x.name}" 이름이 ${seen[x.name]}과(와) ${c.className}에 중복돼요. 구분되게 고쳐주세요(예: ${x.name}A).`);
+      seen[x.name] = c.className;
+    }
+  }
+  const newPins = {};
+  for (const c of RM.classes) {
+    if (!c.isNewCls) continue;
+    if (!/^\d{4}$/.test(c.pin || '')) return showToast(`새 반 "${c.className}"의 PIN(숫자 4자리)을 입력해주세요.`);
+    newPins[c.id] = await hashPin(c.pin);
+  }
+  if (!RM.isNew) {
+    const orig = getVersions().find(v => v.key === RM.origKey);
+    const lost = orig ? orig.classes.filter(o => !RM.classes.some(c => c.id === o.id)) : [];
+    if (lost.length && !confirm(`빠지는 반: ${lost.map(c => c.className).join(', ')}\n이 명단이 적용되는 기간의 해당 반 기록은 화면에서 보이지 않게 돼요. 저장할까요?`)) return;
+  }
+  const ver = { label, classes: RM.classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher || '미정', students: c.students })), staff: RM.staff };
+  const cfg = cloneCfg(); cfg.versions = cfg.versions || {};
+  if (RM.origKey && RM.origKey !== key && !RM.isNew) delete cfg.versions[RM.origKey];
+  cfg.versions[key] = ver;
+  if (Object.keys(newPins).length) cfg.pins = Object.assign({}, cfg.pins || {}, newPins);
+  // 중간에 들어온 원아 저장 (이 명단 적용 기간의 항목만 교체, 다른 기간 항목은 그대로)
+  if (!RM.isNew) {
+    const rg = verRange(RM.origKey);
+    for (const c of RM.classes) {
+      if (c.isNewCls) continue;
+      const cur = rosterExtraOf(c.id), next = cur.filter(e => !extraInRange(e, rg)).concat(c.extras);
+      if (JSON.stringify(cur.filter(e => extraInRange(e, rg))) !== JSON.stringify(c.extras)) await rmWriteExtras(c.id, next);
+    }
+  }
+  persistCfg(cfg);
+  RM.imported = false;
+  RM.classes.forEach(c => { c.isNewCls = false; c.pin = ''; c.extras = c.extras || []; });
+  RM.origKey = key; RM.isNew = false; RM.isBase = key === BASE_KEY; RM.dirty = false; RM.label = label;
+  rmRender();
+  showToast(movedNames.length
+    ? `저장했어요. ${movedNames.join(', ')} 원아는 ${todayStr}부터 재적에 들어가요.`
+    : `"${label}" 명단이 저장되었어요.${key === BASE_KEY ? '' : ' ' + key + '부터 적용돼요.'}`);
+};
+
+// ═══════════════════════════════════════════════════
+// 21-1. 새신자 수기 등록 (사진은 선택 · 방문한 주(출석주)에만 표시)
 // ═══════════════════════════════════════════════════
 
 const LS_NEWCOMERS_KEY = 'songwol_newcomers';
 const getNewcomers = () => sharedNewcomers || lsGet(LS_NEWCOMERS_KEY);
 
-function renderNewcomerSection() {
-  const list = Object.entries(getNewcomers())
+// 새신자는 "방문일이 속한 주(일요일)"에만 해당 주 출석에 포함·표시됩니다.
+function ncWeek(n) {
+  if (n.visitDate) return weekOf(n.visitDate);
+  return n.createdAt ? weekOf(fmtYMD(new Date(n.createdAt))) : '';
+}
+function newcomersOfWeek(wk) {
+  return Object.entries(getNewcomers())
     .map(([id, v]) => Object.assign({ id }, v))
-    .sort((a, b) => (b.visitDate || '').localeCompare(a.visitDate || ''));
-  const canWrite = !!currentRole; // [요청 반영] 로그인한 사용자라면 누구나 등록/수정 가능
-  const clsLabel = cid => {
-    const c = ministryData.find(c => c.id === cid);
-    return c ? c.className : '미정';
-  };
+    .filter(n => n && n.name && ncWeek(n) === wk)
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || a.name.localeCompare(b.name, 'ko'));
+}
+const ncCount = wk => newcomersOfWeek(wk).length;
+// 학생 출석 표기: 새신자가 있으면 "28(새신자2)/50", 없으면 "26/50"
+const fmtAtt = (p, nc, total) => nc > 0 ? `${p + nc}(새신자${nc})/${total}` : `${p}/${total}`;
+// 카카오톡 보고용: 보라반 바로 아래에 붙는 새신자 줄
+const ncReportLine = wk => {
+  const l = newcomersOfWeek(wk);
+  return `▪️ 새신자 (${l.length}명)\n  - ${l.length ? l.map(n => n.name).join(', ') : '없음'}`;
+};
 
+const initialSvg = name => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#fef3c7"/><text x="100" y="118" font-size="72" font-weight="600" fill="#b45309" text-anchor="middle" font-family="system-ui,sans-serif">${esc((name || '?')[0])}</text></svg>`);
+function newcomerPhoto(n) {
+  if (n.photo) return currentRole ? n.photo : MASKED_PHOTO_SVG; // 사진은 로그인한 사람에게만 (기존 원아 사진과 동일 규칙)
+  return initialSvg(n.name);
+}
+const clsLabelOf = cid => { const c = ministryData.find(c => c.id === cid); return c ? c.className : ''; };
+
+function fileToSquareJpeg(file, size = 320, q = 0.82) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = size;
+        const s = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) * 0.15, s, s, 0, 0, size, size);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
+      } catch (e) { rej(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); };
+    img.src = url;
+  });
+}
+
+function renderNewcomerSection() {
+  const wk = getDateKey();
+  const list = newcomersOfWeek(wk);
+  const canWrite = !!currentRole; // 로그인한 사용자라면 누구나 등록/수정 가능
+  const md = wk.slice(5).replace('-', '/');
   return `
-    <div class="bg-white rounded-2xl ring-1 ring-black/6">
-      <div class="px-4 pt-4 pb-3 border-b border-zinc-100 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-zinc-900">새신자</span>
+    <div class="bg-white rounded-2xl ring-1 ring-amber-200/70 overflow-hidden">
+      <div class="px-4 pt-4 pb-3 border-b border-amber-100 bg-amber-50/40 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-semibold text-zinc-900">🌱 새신자</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">${md} 주일</span>
           ${canWrite ? '' : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500">보기 전용</span>`}
         </div>
         <div class="flex items-center gap-1.5">
           ${canWrite ? `<button onclick="openNewcomerModal()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 transition-colors">+ 등록</button>` : ''}
-          <span class="tabular-nums text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-lg">${list.length}명</span>
+          <span class="tabular-nums text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-1.5 rounded-lg">${list.length}명</span>
         </div>
       </div>
-      <div class="p-4 space-y-2">
-        ${list.length ? list.map(n => `
-        <div class="flex items-center justify-between gap-3 p-3 bg-zinc-50 rounded-xl ring-1 ring-black/5">
-          <div class="min-w-0 cursor-pointer" ${canWrite ? `onclick="openNewcomerModal('${n.id}')"` : ''}>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-medium text-sm">${n.name}</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600">${clsLabel(n.classId)}</span>
+      <div class="p-4">
+        ${list.length ? `<div class="grid grid-cols-4 sm:grid-cols-5 gap-3">${list.map(n => `
+          <div class="child-card flex flex-col items-center min-w-0 ${canWrite ? 'cursor-pointer' : ''}" ${canWrite ? `onclick="openNewcomerModal('${n.id}')"` : ''}>
+            <div class="relative w-full aspect-square rounded-xl overflow-hidden ring-2 ring-amber-300">
+              <img src="${newcomerPhoto(n)}" alt="${esc(n.name)}" class="w-full h-full object-cover object-top bg-amber-50" loading="lazy">
+              <span class="absolute top-1 left-1 text-[9px] font-bold bg-amber-500 text-white px-1.5 py-0.5 rounded-md leading-none">NEW</span>
             </div>
-            <div class="text-xs text-zinc-400 mt-0.5">
-              ${n.visitDate ? '방문일 ' + n.visitDate : ''}${n.contact ? ' · ' + n.contact : ''}
-            </div>
-            ${n.memo ? `<div class="text-xs text-zinc-500 mt-1">${n.memo}</div>` : ''}
-          </div>
-          ${canWrite ? `<button onclick="event.stopPropagation(); deleteNewcomer('${n.id}')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-rose-50 text-zinc-500 hover:text-rose-600 transition-colors shrink-0">삭제</button>` : ''}
-        </div>`).join('') : `<div class="text-sm text-zinc-400 text-center py-4">등록된 새신자가 없습니다.</div>`}
+            <span class="text-xs font-medium truncate max-w-full mt-1.5 text-amber-800">${esc(n.name)}</span>
+            ${clsLabelOf(n.classId) ? `<span class="text-[10px] text-zinc-400">${esc(clsLabelOf(n.classId))}</span>` : ''}
+          </div>`).join('')}</div>`
+        : `<div class="text-sm text-zinc-400 text-center py-3">이 주일에 등록된 새신자가 없어요.</div>`}
+        <div class="text-[11px] text-zinc-400 mt-3 leading-relaxed">방문한 주일에만 표시되고, 출석 집계에는 <b class="text-amber-700">28(새신자2)/50</b>처럼 더해져요. 지난 새신자는 현황 탭에서 볼 수 있어요.</div>
       </div>
     </div>`;
 }
 
+let _ncPhoto; // undefined=변경없음, ''=사진 없음/삭제, 'data:..'=새 사진
+function updateNcPhotoPreview() {
+  const id = document.getElementById('newcomerEditId').value;
+  const old = id ? ((getNewcomers()[id] || {}).photo || '') : '';
+  const cur = _ncPhoto === undefined ? old : _ncPhoto;
+  const nm = (document.getElementById('newcomerName').value || '').trim();
+  document.getElementById('ncPhotoPreview').src = cur || initialSvg(nm || '새');
+  document.getElementById('ncPhotoRemove').classList.toggle('hidden', !cur);
+}
+window.updateNcPhotoPreview = updateNcPhotoPreview;
+window.pickNewcomerPhoto = mode => document.getElementById(mode === 'camera' ? 'ncPhotoCamera' : 'ncPhotoAlbum').click();
+window.ncPhotoChosen = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  try { _ncPhoto = await fileToSquareJpeg(f); updateNcPhotoPreview(); }
+  catch (e) { showToast('사진을 읽지 못했어요. JPG/PNG 사진을 골라주세요.'); }
+};
+window.clearNewcomerPhoto = () => { _ncPhoto = ''; updateNcPhotoPreview(); };
+
 window.openNewcomerModal = function(id) {
   if (!currentRole) return showReadonlyToast();
-  const classOptions = ministryData.map(c => `<option value="${c.id}">${c.className}</option>`).join('');
+  const classOptions = ministryData.map(c => `<option value="${c.id}">${esc(c.className)}</option>`).join('');
   document.getElementById('newcomerClass').innerHTML = `<option value="">미정</option>${classOptions}`;
   document.getElementById('newcomerEditId').value = id || '';
+  _ncPhoto = undefined;
   if (id) {
     const n = getNewcomers()[id] || {};
     document.getElementById('newcomerModalTitle').textContent = '새신자 정보 수정';
@@ -2877,47 +3769,52 @@ window.openNewcomerModal = function(id) {
     document.getElementById('newcomerContact').value = '';
     document.getElementById('newcomerMemo').value = '';
   }
+  document.getElementById('newcomerDeleteBtn').classList.toggle('hidden', !id);
+  updateNcPhotoPreview();
   document.getElementById('newcomerModal').classList.remove('hidden');
   setTimeout(() => document.getElementById('newcomerName')?.focus(), 100);
 };
-
-window.closeNewcomerModal = () => {
-  document.getElementById('newcomerModal').classList.add('hidden');
-};
+window.closeNewcomerModal = () => { document.getElementById('newcomerModal').classList.add('hidden'); _ncPhoto = undefined; };
 
 window.saveNewcomer = async function() {
   if (!currentRole) return showReadonlyToast();
   const id = document.getElementById('newcomerEditId').value || null;
-  const name = (document.getElementById('newcomerName').value || '').trim();
+  const name = cleanName(document.getElementById('newcomerName').value);
   if (!name) return showToast('이름을 입력해주세요.');
   const entry = {
     name,
-    visitDate: document.getElementById('newcomerVisitDate').value || '',
+    visitDate: document.getElementById('newcomerVisitDate').value || getDateKey(),
     classId: document.getElementById('newcomerClass').value || '',
-    contact: (document.getElementById('newcomerContact').value || '').trim(),
-    memo: (document.getElementById('newcomerMemo').value || '').trim(),
+    contact: safeText(document.getElementById('newcomerContact').value),
+    memo: safeText(document.getElementById('newcomerMemo').value),
     updatedBy: getRoleLabel(),
     updatedAt: Date.now()
   };
-
-  if (B && B.addNewcomer) {
-    if (id) {
-      sharedNewcomers = Object.assign({}, sharedNewcomers || {}, { [id]: Object.assign({}, (sharedNewcomers || {})[id], entry) });
-      await queue(() => B.updateNewcomer(id, entry));
+  if (_ncPhoto !== undefined) entry.photo = _ncPhoto; // 사진은 선택사항 (없어도 등록됨)
+  try {
+    if (B && B.addNewcomer) {
+      if (id) {
+        sharedNewcomers = Object.assign({}, sharedNewcomers || {}, { [id]: Object.assign({}, (sharedNewcomers || {})[id], entry) });
+        await queue(() => B.updateNewcomer(id, entry));
+      } else {
+        const full = Object.assign({ createdAt: Date.now() }, entry);
+        const newId = await B.addNewcomer(full);
+        sharedNewcomers = Object.assign({}, sharedNewcomers || {}, { [newId]: full });
+      }
     } else {
-      const newId = await B.addNewcomer(Object.assign({ createdAt: Date.now() }, entry));
-      sharedNewcomers = Object.assign({}, sharedNewcomers || {}, { [newId]: entry });
+      const all = getNewcomers();
+      const useId = id || ('local_' + Date.now());
+      all[useId] = Object.assign({ createdAt: Date.now() }, all[useId], entry);
+      lsSet(LS_NEWCOMERS_KEY, JSON.stringify(all));
+      sharedNewcomers = all;
     }
-  } else {
-    const all = getNewcomers();
-    const useId = id || ('local_' + Date.now());
-    all[useId] = Object.assign({}, all[useId], entry);
-    lsSet(LS_NEWCOMERS_KEY, JSON.stringify(all));
-    sharedNewcomers = all;
-  }
+  } catch (e) { console.error(e); return showToast('저장하지 못했어요. 연결을 확인해주세요.'); }
   closeNewcomerModal();
   renderApp();
-  showToast(id ? '새신자 정보가 수정되었습니다.' : `${name} 새신자가 등록되었습니다.`);
+  const wk = ncWeek(entry);
+  showToast(wk && wk !== getDateKey()
+    ? `${name} 저장됨 · ${wk} 주일 새신자로 등록돼 이 주에는 표시되지 않아요.`
+    : (id ? '새신자 정보가 수정되었어요.' : `${name} 새신자가 등록되었어요.`));
 };
 
 window.deleteNewcomer = async function(id) {
@@ -2937,8 +3834,32 @@ window.deleteNewcomer = async function(id) {
     sharedNewcomers = all;
   }
   renderApp();
-  showToast(`${n.name} 새신자 정보가 삭제되었습니다.`);
+  showToast(`${n.name} 새신자 정보가 삭제되었어요.`);
 };
+window.deleteNewcomerFromModal = async function() {
+  const id = document.getElementById('newcomerEditId').value;
+  if (!id) return;
+  await window.deleteNewcomer(id);
+  if (!getNewcomers()[id]) closeNewcomerModal();
+};
+
+// 현황 탭: 주일별 새신자 기록
+function renderNewcomerHistory() {
+  const el = document.getElementById('newcomerHistoryContainer'); if (!el) return;
+  const byWeek = {};
+  Object.entries(getNewcomers()).forEach(([id, v]) => {
+    if (!v || !v.name) return; const wk = ncWeek(v); if (!wk || wk.slice(0, 4) !== statsYearNow()) return;
+    (byWeek[wk] = byWeek[wk] || []).push(v.name);
+  });
+  const weeks = Object.keys(byWeek).sort().reverse();
+  const total = weeks.reduce((a, w) => a + byWeek[w].length, 0);
+  el.innerHTML = weeks.length
+    ? `<div class="text-xs text-zinc-500 mb-2">${statsYearNow()}년 새신자 <b class="text-amber-700">${total}명</b></div>` +
+      weeks.map(w => `<div class="p-3 bg-amber-50/50 rounded-xl ring-1 ring-amber-100 flex items-start justify-between gap-3">
+        <span class="text-sm font-medium text-zinc-800 shrink-0">${dayLabel(w)}</span>
+        <span class="text-xs text-amber-800 text-right min-w-0">${esc(byWeek[w].join(', '))} <b class="tabular-nums">(${byWeek[w].length}명)</b></span></div>`).join('')
+    : `<div class="text-center py-6 text-sm text-zinc-400">${statsYearNow()}년에 등록된 새신자 기록이 없어요.</div>`;
+}
 
 // ═══════════════════════════════════════════════════
 // 22. 상세 모달
@@ -2954,7 +3875,7 @@ window.closeDetail = () => document.getElementById('detailModal').classList.add(
 window.openStudentDetail = name => {
   const rows = [];
   checkedDays().forEach(r => {
-    const c = ministryData.find(c => allOf(c, r.day).includes(name));
+    const c = classesAt(r.d).find(c => allOf(c, r.day, r.d).includes(name));
     if (c) rows.push({ d: r.d, present: !!((r.day[c.id] || {}).attendance || {})[name], g: (((r.day[c.id] || {}).guardians || {})[name]) || 0 });
   });
   const cur = ministryData.find(c => allOf(c, currentAttendanceData).includes(name));
@@ -3021,9 +3942,11 @@ window.openDayDetail = d => {
   if (!r) return;
   const day = r.day;
   let tt = 0;
+  const dCls = classesAt(d), dStaff = staffAt(d), ancId = anchorClassId(dCls);
 
   // 카카오톡 형식 텍스트 생성
-  const lines = ministryData.map(cls => {
+  const lines = [];
+  dCls.forEach(cls => {
     const cd = (day[cls.id] || {}).attendance || {};
     const tp = !!(day[cls.id] || {}).teacherPresent;
     const list = allOf(cls, day);
@@ -3031,12 +3954,13 @@ window.openDayDetail = d => {
     const gm = (day[cls.id] || {}).guardians || {};
     const g = list.reduce((a, s) => a + (gm[s] || 0), 0);
     if (tp) tt++;
-    return `▪️ ${cls.className} (${cls.teacher} ${tp ? '출석' : '결석'}, ${pl.length}/${list.length}명, 보호자 ${g}명)\n  - 출석: ${pl.length ? pl.join(', ') : '없음'}`;
+    lines.push(`▪️ ${cls.className} (${cls.teacher} ${tp ? '출석' : '결석'}, ${pl.length}/${list.length}명, 보호자 ${g}명)\n  - 출석: ${pl.length ? pl.join(', ') : '없음'}`);
+    if (cls.id === ancId) lines.push(ncReportLine(d)); // 보라반 밑에 새신자
   });
   const sa = (day.staff || {}).attendance || {};
-  const sp = staffList.filter(n => sa[n]), sn = staffList.filter(n => !sa[n]);
-  lines.push(`▪️ 스텝 (${sp.length}/${staffList.length}명)\n  - 출석: ${sp.length ? sp.join(', ') : '없음'}`);
-  const kakaoText = `[송월교회 영아부 출석현황]\n📅 날짜: ${d}\n✨ 학생 출석: ${r.p} / ${r.total}명\n👩‍🏫 교사·스텝: ${tt + sp.length} / ${ministryData.length + staffList.length}명\n👪 보호자: ${r.g}명\n\n` + lines.join('\n');
+  const sp = dStaff.filter(n => sa[n]), sn = dStaff.filter(n => !sa[n]);
+  lines.push(`▪️ 스텝 (${sp.length}/${dStaff.length}명)\n  - 출석: ${sp.length ? sp.join(', ') : '없음'}`);
+  const kakaoText = `[송월교회 영아부 출석현황]\n📅 날짜: ${d}\n✨ 학생 출석: ${fmtAtt(r.p, r.nc, r.total)}명\n👩‍🏫 교사·스텝: ${tt + sp.length} / ${dCls.length + dStaff.length}명\n👪 보호자: ${r.g}명\n\n` + lines.join('\n');
 
   const copyKakao = () => {
     const fallback = () => {
@@ -3065,7 +3989,9 @@ window.openDayDetailCard = d => {
   let tt = 0;
   const row = (label, names, cls) =>
     `<div class="text-xs"><span class="font-medium ${cls}">${label}</span> ${names.join(', ') || '없음'}</div>`;
-  const cards = ministryData.map(cls => {
+  const dCls = classesAt(d), dStaff = staffAt(d), ancId = anchorClassId(dCls);
+  const ncWk = newcomersOfWeek(d);
+  const cards = dCls.map(cls => {
     const cd = (day[cls.id] || {}).attendance || {};
     const reasons = (day[cls.id] || {}).reasons || {};
     const tp = !!(day[cls.id] || {}).teacherPresent;
@@ -3083,16 +4009,19 @@ window.openDayDetailCard = d => {
       ${row('출석', pl, 'text-emerald-700')}
       ${row('결석', absentWithReason, 'text-rose-600')}
       <div class="text-xs text-amber-700">👪 보호자 ${list.reduce((a,s)=>a+(gm[s]||0),0)}명</div>
-    </div>`;
+    </div>` + (cls.id === ancId ? `<div class="p-3 bg-amber-50/60 rounded-xl ring-1 ring-amber-200/70 space-y-1">
+      <div class="flex items-center justify-between"><span class="font-medium text-sm text-amber-800">🌱 새신자</span><span class="tabular-nums text-sm font-semibold text-amber-700">${ncWk.length}명</span></div>
+      <div class="text-xs text-zinc-600">${ncWk.length ? esc(ncWk.map(n => n.name).join(', ')) : '없음'}</div>
+    </div>` : '');
   }).join('');
   const sa = (day.staff || {}).attendance || {};
-  const sp = staffList.filter(n => sa[n]), sn = staffList.filter(n => !sa[n]);
+  const sp = dStaff.filter(n => sa[n]), sn = dStaff.filter(n => !sa[n]);
   const statBox = (label, val, cls) =>
     `<div class="${cls} p-3 rounded-xl ring-1 ring-black/5 text-center"><div class="text-xs text-zinc-500 mb-1">${label}</div><div class="text-xl font-semibold tabular-nums">${val}</div></div>`;
   showDetail(`${dayLabel(d)} 현황`, `
     <div class="grid grid-cols-3 gap-2">
-      ${statBox('학생 출석', r.p + '/' + r.total + '명', 'bg-emerald-50 text-emerald-700')}
-      ${statBox('교사·스텝', (tt + sp.length) + '/' + (ministryData.length + staffList.length) + '명', 'bg-blue-50 text-blue-700')}
+      ${statBox('학생 출석', fmtAtt(r.p, r.nc, r.total) + '명', 'bg-emerald-50 text-emerald-700')}
+      ${statBox('교사·스텝', (tt + sp.length) + '/' + (dCls.length + dStaff.length) + '명', 'bg-blue-50 text-blue-700')}
       ${statBox('보호자', r.g + '명', 'bg-amber-50 text-amber-700')}
     </div>
     <div class="space-y-2">
@@ -3100,7 +4029,7 @@ window.openDayDetailCard = d => {
       <div class="p-3 bg-zinc-50 rounded-xl ring-1 ring-black/5 space-y-1">
         <div class="flex items-center justify-between">
           <span class="font-medium text-sm">스텝</span>
-          <span class="tabular-nums text-sm font-semibold text-blue-600">${sp.length}<span class="text-zinc-400 font-normal"> / ${staffList.length}명</span></span>
+          <span class="tabular-nums text-sm font-semibold text-blue-600">${sp.length}<span class="text-zinc-400 font-normal"> / ${dStaff.length}명</span></span>
         </div>
         <div class="text-xs text-emerald-700"><span class="font-medium">출석</span> ${sp.join(', ') || '없음'}</div>
         <div class="text-xs text-rose-600"><span class="font-medium">결석</span> ${sn.join(', ') || '없음'}</div>
@@ -3302,7 +4231,7 @@ window.saveAppMemo = async () => {
       <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
       공지 / 메모
     </button>
-    <div class="text-[10px] text-zinc-400">송월교회 영아부 · v2.3 · 최종수정: 2026-10-30</div>`;
+    <div class="text-[10px] text-zinc-400">송월교회 영아부 · v2.4 · 최종수정: 2026-12-25</div>`;
   document.querySelector('main').appendChild(footer);
 })();
 
