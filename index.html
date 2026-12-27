@@ -67,9 +67,10 @@
 <body class="bg-zinc-100 text-zinc-800 min-h-screen pb-28">
 
 <!-- ───────────── 최상단 헤더 ───────────── -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-black/8 px-4 py-3" style="padding-top: calc(var(--safe-top) + 12px)">
-  <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5 min-w-0">
+<div id="topFixed" class="sticky top-0 z-40">
+<header class="bg-white/95 backdrop-blur border-b border-black/8 px-4 py-3" style="padding-top: calc(var(--safe-top) + 12px)">
+  <div class="max-w-2xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div class="flex items-center gap-2.5 min-w-0 flex-1">
       <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
         <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
       </div>
@@ -78,8 +79,8 @@
         <div id="authStatusLine" class="text-xs text-zinc-500 leading-tight mt-0.5"></div>
       </div>
     </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <span class="tabular-nums text-sm font-semibold text-blue-600"><span id="globalPresentCount">0</span><span class="text-zinc-400 font-normal"> / </span><span id="globalTotalCount">0</span>명</span>
+    <span class="shrink-0 whitespace-nowrap tabular-nums text-sm font-semibold text-blue-600"><span id="globalPresentCount">0</span><span class="text-zinc-400 font-normal"> / </span><span id="globalTotalCount">0</span>명</span>
+      <div class="flex items-center justify-end gap-2 w-full sm:w-auto">
       <button onclick="openGuideModal()" title="사용 안내" class="flex items-center justify-center w-8 h-8 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-500 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
       </button>
@@ -97,7 +98,7 @@
 </header>
 
 <!-- ───────────── 날짜 + 탭 바 ───────────── -->
-<div class="sticky z-30 bg-white/95 backdrop-blur border-b border-black/6" style="top: 60px">
+<div class="bg-white/95 backdrop-blur border-b border-black/6">
   <div class="max-w-2xl mx-auto px-3 pt-2 pb-0">
     <div class="flex items-center gap-1.5 mb-2">
       <input type="date" id="attendanceDate" class="w-32 shrink-0 text-xs font-semibold bg-zinc-50 border border-zinc-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums">
@@ -113,6 +114,8 @@
     </nav>
   </div>
 </div>
+
+</div><!-- /topFixed -->
 
 <!-- ───────────── 메인 콘텐츠 ───────────── -->
 <main class="max-w-2xl mx-auto px-4 pt-4 space-y-3">
@@ -2819,8 +2822,48 @@ function buildSummaryText() {
 window.openSummary = () => {
   showDetail('출석 요약', `
     <pre id="summaryPre" class="whitespace-pre-wrap break-words text-sm bg-zinc-50 ring-1 ring-black/5 rounded-xl p-3 font-sans leading-relaxed text-zinc-700"></pre>
-    <button onclick="copySummaryText()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-xl text-sm transition-colors">카카오톡 형식 복사</button>`);
+    <button onclick="copySummaryText()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-xl text-sm transition-colors">카카오톡 형식 복사</button>
+    <div class="flex gap-2 mt-2">
+      <button onclick="saveSummary()" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 text-white">💾 이 요약 저장</button>
+      <button onclick="openSavedSummaries()" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-zinc-100 text-zinc-700 border border-zinc-200">📂 저장된 요약</button>
+    </div>`);
   document.getElementById('summaryPre').textContent = buildSummaryText();
+};
+
+window.saveSummary = () => {
+  if (!currentRole) { showToast('로그인 후 저장할 수 있어요.'); return; }
+  if (currentAttendanceData.savedSummary && !window.__ovr) {
+    // 같은 날짜에 저장본이 있으면 한 번 더 눌러야 덮어씀
+    window.__ovr = true; showToast('이미 저장본이 있어요. 한 번 더 누르면 새 내용으로 바꿉니다.');
+    setTimeout(() => { window.__ovr = false; }, 4000); return;
+  }
+  window.__ovr = false;
+  patchDay({ savedSummary: { text: buildSummaryText(), at: new Date().toLocaleString('ko-KR') } });
+  showToast('출석 요약을 저장했어요.');
+};
+
+window.openSavedSummaries = () => {
+  const days = collectDays();
+  const keys = Object.keys(days).filter(d => days[d] && days[d].savedSummary).sort().reverse();
+  showDetail('저장된 출석 요약', keys.length
+    ? keys.map(d => `<button onclick="openSavedSummary('${d}')" class="w-full text-left px-3 py-3 mb-1.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm font-medium">📅 ${dayLabel(d)}</button>`).join('')
+    : '<p class="text-sm text-zinc-500">저장된 요약이 아직 없어요. 출석요약에서 저장해 주세요.</p>');
+};
+
+window.openSavedSummary = d => {
+  const saved = (collectDays()[d] || {}).savedSummary;
+  if (!saved) return;
+  showDetail(`${dayLabel(d)} 저장본`, `
+    <p id="savedAt" class="text-xs text-zinc-400 mb-2"></p>
+    <pre id="savedPre" class="whitespace-pre-wrap break-words text-sm bg-zinc-50 ring-1 ring-black/5 rounded-xl p-3 font-sans leading-relaxed text-zinc-700"></pre>
+    <div class="flex gap-2 mt-2">
+      <button onclick="openSavedSummaries()" class="flex-1 py-2.5 rounded-xl text-sm bg-zinc-100 text-zinc-700 border border-zinc-200">목록으로</button>
+      <button id="savedCopy" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-blue-600 text-white">복사</button>
+    </div>`);
+  document.getElementById('savedAt').textContent = '저장: ' + saved.at;
+  document.getElementById('savedPre').textContent = saved.text;
+  document.getElementById('savedCopy').onclick = () => navigator.clipboard.writeText(saved.text)
+    .then(() => showToast('복사되었습니다!')).catch(() => showToast('길게 눌러 직접 복사해 주세요.'));
 };
 
 window.copySummaryText = function() {
