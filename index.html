@@ -721,8 +721,8 @@ function getVersions() {
   });
   _verCache = Object.keys(map).sort().map(k => ({
     key: k, isBase: k === BASE_KEY, label: map[k].label || (k.slice(0, 4) + '학년도 명단'),
-    classes: map[k].classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher || '', students: (c.students || []).slice() })),
-    staff: (map[k].staff || []).slice()
+    classes: map[k].classes.map(c => ({ id: c.id, className: c.className, teacher: c.teacher || '', students: (c.students || []).map(newNm) })),
+    staff: (map[k].staff || []).map(newNm)
   }));
   return _verCache;
 }
@@ -762,6 +762,11 @@ const anchorClassId = list => { const a = list.find(c => c.className === '보라
 
 // 이름 정정(오타 수정 등) — 옛 이름의 기록을 새 이름으로 이어붙임
 const aliasMap = () => cfgNow().aliases || {};
+const newNm = n => aliasMap()[n] || n;
+// 이름 수정 직후, 화면에 떠 있는 날짜의 체크 상태를 새 이름으로 옮김
+function realiasCurrent() {
+  if (currentAttendanceData) currentAttendanceData = deepMerge(defaultStructure(), applyAliases(clone(currentAttendanceData)));
+}
 function applyAliases(day) {
   const al = aliasMap(), olds = Object.keys(al);
   if (!olds.length || !day) return day;
@@ -1141,7 +1146,7 @@ const allOf = (cls, data, forDate) => {
     })
     .map(e => e.name || e);
   const fromDay = (data[cls.id] || {}).extraStudents || [];
-  const extra = [...new Set([...fromRemote, ...fromDay])];
+  const extra = [...new Set([...fromRemote, ...fromDay].map(newNm))];
   return [...base, ...extra.filter(n => !base.includes(n))];
 };
 
@@ -1247,7 +1252,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (B.watchRosterCfg) B.watchRosterCfg(c => {
       rosterCfg = c && Object.keys(c).length ? c : null;
       if (rosterCfg) lsSet(LS_ROSTER_CFG, JSON.stringify(rosterCfg));
-      invalidateRoster(); CLASS_PINS = loadPins(); syncRoster(); renderApp(); updateAuthUI();
+      invalidateRoster(); CLASS_PINS = loadPins(); syncRoster(); realiasCurrent(); renderApp(); updateAuthUI();
     });
     setupRealtimeListener();
   }
@@ -3250,7 +3255,7 @@ function persistCfg(cfg) {
   rosterCfg = cfg; invalidateRoster();
   lsSet(LS_ROSTER_CFG, JSON.stringify(cfg));
   CLASS_PINS = loadPins();
-  syncRoster();
+  syncRoster(); realiasCurrent();
   if (B && B.setRosterCfg) queue(() => B.setRosterCfg(JSON.parse(JSON.stringify(cfg))));
   renderApp(); updateAuthUI();
 }
@@ -3616,12 +3621,33 @@ window.rmSave = async function() {
   if (currentRole !== 'admin') return showReadonlyToast(); // 명단 추가·수정은 관리자만
   if (!RM) return; rmCollect();
   // 현재 명단에 이름을 직접 적어 넣은 새 원아는 '보고 있는 날짜부터' 재적으로 처리 (지난 출석 인원이 바뀌지 않게)
+  // 같은 자리의 이름이 바뀌었으면 '이름 수정'인지 확인하고 기록을 이어붙임
+  const renames = {};
+  const findRenames = (before, after) => {
+    const gone = before.filter(n => !after.includes(n)), came = after.filter(n => !before.includes(n));
+    const pairs = before.length === after.length
+      ? before.map((o, i) => [o, after[i]]).filter(([o, n]) => gone.includes(o) && came.includes(n))
+      : (gone.length === 1 && came.length === 1 ? [[gone[0], came[0]]] : []);
+    pairs.forEach(([o, n]) => {
+      if (o && n && !renames[o] && confirm(`"${o}" → "${n}" 이름 수정인가요?\n확인: 기존 출석 기록을 새 이름으로 옮겨요.\n취소: 다른 사람으로 처리해요.`)) renames[o] = n;
+    });
+  };
+  const before = RM.isNew ? null : getVersions().find(v => v.key === RM.origKey);
+  if (before) {
+    const rg0 = verRange(RM.origKey);
+    RM.classes.forEach(c => {
+      const o = before.classes.find(x => x.id === c.id); if (!o) return;
+      findRenames(o.students, c.students);
+      findRenames(rosterExtraOf(c.id).filter(e => extraInRange(e, rg0)).map(e => newNm(e.name)), (c.extras || []).map(x => cleanName(x.name)));
+    });
+    findRenames(before.staff, RM.staff);
+  }
   const todayStr = getDateKey(), movedNames = []; // '추가한 날' = 지금 보고 있는 출석 날짜 (예전 ＋ 추가와 같은 기준)
   if (!RM.isNew && !RM.imported && rosterAt(todayStr).key === RM.origKey) {
     const orig = getVersions().find(v => v.key === RM.origKey), rg = verRange(RM.origKey);
     RM.classes.forEach(c => {
       const o = orig && orig.classes.find(x => x.id === c.id); if (!o || c.isNewCls) return;
-      const added = c.students.filter(n => !o.students.includes(n));
+      const added = c.students.filter(n => !o.students.includes(n) && !Object.values(renames).includes(n));
       added.forEach(n => {
         c.extras = c.extras || [];
         if (!c.extras.some(x => cleanName(x.name) === n)) c.extras.push({ name: n, joinDate: todayStr < rg.from ? rg.from : todayStr, leaveDate: '' });
@@ -3669,6 +3695,12 @@ window.rmSave = async function() {
   const cfg = cloneCfg(); cfg.versions = cfg.versions || {};
   if (RM.origKey && RM.origKey !== key && !RM.isNew) delete cfg.versions[RM.origKey];
   cfg.versions[key] = ver;
+  Object.entries(renames).forEach(([o, n]) => {
+    const al = cfg.aliases = cfg.aliases || {};
+    delete al[n];
+    Object.keys(al).forEach(k => { if (al[k] === o) al[k] = n; });
+    al[o] = n;
+  });
   if (Object.keys(newPins).length) cfg.pins = Object.assign({}, cfg.pins || {}, newPins);
   // 중간에 들어온 원아 저장 (이 명단 적용 기간의 항목만 교체, 다른 기간 항목은 그대로)
   if (!RM.isNew) {
