@@ -2500,7 +2500,7 @@ window.downloadExcel = async function() {
         const anchorId = anchorClassId(hist);
         let ncDone = false;
         classData.forEach(cd => {
-          const shown = cd.names.length > 0;
+          const shown = cd.names.length > 0 || cd.teacher.some(t => t !== 'na'); // 원아 없는 반도 교사 행 표시
           if (shown) renderClass(cd);
           if (cd.cls.id === anchorId) { renderNewcomers(); ncDone = true; spacer(); }
           else if (shown) spacer();
@@ -2701,7 +2701,7 @@ window.downloadExcel = async function() {
         }));
         const tot = { p: 0, total: 0, nc: 0, g: 0 };
         classData.forEach(cd => {
-          if (!cd.names.length) return;
+          if (!cd.names.length && !cd.teacher.some(t => t !== 'na')) return;
           const pal = XL_CLS_PALETTE[cd.ci % XL_CLS_PALETTE.length];
           const nc = ncPerClass[cd.cls.id] || 0;
           xlPut(ws, r, 1, cd.cls.className, { bg: pal.bg, bold: true });
